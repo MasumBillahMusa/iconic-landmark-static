@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="images/favicon-monogram.png">
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICONIC LANDMARK LTD. — Luxury Hotels, Resorts & Real Estate Management Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#030E07',
+              900: '#072113',
+              850: '#092917',
+              800: '#0D3320',
+              700: '#144B30',
+              600: '#1C6642',
+            },
+            gold: {
+              300: '#E5C378',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A48240',
+            },
+            ivory: {
+              100: '#FFFFFF',
+              200: '#FDFBF7',
+              300: '#FBF9F5',
+              400: '#F4F1EA',
+              500: '#D8D3C8',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #030E07; color: #FBF9F5; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #030E07; }
+    ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+    .nav-active {
+      background: rgba(197, 160, 89, 0.15) !important;
+      color: #E5C378 !important;
+      border-left: 3px solid #D4AF37 !important;
+      font-weight: 600 !important;
+    }
+  </style>
+  <script>
+    // Security Guard: Check session authorization immediately
+    (function() {
+      const session = sessionStorage.getItem('iconic_admin_session') || localStorage.getItem('iconic_admin_session');
+      if (!session) {
+        document.documentElement.classList.add('auth-locked');
+      }
+    })();
+  </script>
+  <style>
+    html.auth-locked #admin-app { display: none !important; }
+    html:not(.auth-locked) #admin-auth-gate { display: none !important; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-anim { animation: shake 0.4s ease-in-out; }
+  </style>
+</head>
+<body class="font-sans text-xs antialiased flex h-screen overflow-hidden bg-forest-950">
+
+  <!-- AUTHENTICATION GATE (RESTRICTED ACCESS) -->
+  <div id="admin-auth-gate" class="fixed inset-0 z-50 bg-[#030E07] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-forest-900/60 via-forest-950/90 to-[#020904] pointer-events-none"></div>
+    <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent"></div>
+    <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent"></div>
+
+    <div class="relative w-full max-w-md bg-forest-900/90 border border-gold-500/30 rounded-2xl shadow-2xl p-6 md:p-8 backdrop-blur-xl">
+      <div class="text-center space-y-3 mb-6">
+        <div class="inline-flex p-3 bg-forest-950/80 border border-gold-500/40 rounded-full shadow-inner mb-1">
+          <img src="images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-10 w-auto object-contain">
+        </div>
+        <div class="text-[10px] uppercase tracking-[0.3em] text-gold-400 font-bold">Hotels, Resorts & Real Estate Portfolio Management</div>
+        <h1 class="font-serif text-2xl md:text-3xl font-bold text-ivory-100 tracking-wide">Restricted Access</h1>
+        <p class="text-xs text-ivory-400 max-w-xs mx-auto leading-relaxed">
+          Authorized personnel only. Please verify your administrative credentials to unlock the hospitality suite.
+        </p>
+      </div>
+
+      <div id="auth-error-box" class="hidden mb-4 p-3 bg-red-950/70 border border-red-500/50 rounded-lg text-xs text-red-300 flex items-center space-x-2.5">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-red-400 shrink-0"></i>
+        <span id="auth-error-msg">Invalid administrator username or password.</span>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-gold-300/90 font-semibold mb-1.5" for="auth-username">
+            Administrator Username / Email
+          </label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-gold-400/60 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              id="auth-username" 
+              required
+              autocomplete="username"
+              placeholder="admin@iconiclandmark.com" 
+              class="w-full bg-forest-950/90 border border-gold-500/30 focus:border-gold-400 rounded-lg pl-10 pr-3.5 py-2.5 text-xs text-ivory-100 placeholder-ivory-500/50 focus:outline-none transition shadow-inner"
+            >
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="block text-[11px] uppercase tracking-wider text-gold-300/90 font-semibold" for="auth-password">
+              Security Key / Password
+            </label>
+          </div>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-gold-400/60 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="password" 
+              id="auth-password" 
+              required
+              autocomplete="current-password"
+              placeholder="••••••••••••" 
+              class="w-full bg-forest-950/90 border border-gold-500/30 focus:border-gold-400 rounded-lg pl-10 pr-10 py-2.5 text-xs text-ivory-100 placeholder-ivory-500/50 focus:outline-none transition shadow-inner"
+            >
+            <button 
+              type="button" 
+              onclick="togglePasswordVisibility()" 
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-ivory-400 hover:text-gold-300 transition"
+              title="Toggle visibility"
+            >
+              <i data-lucide="eye" id="pwd-eye-icon" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label class="flex items-center space-x-2 cursor-pointer select-none">
+            <input type="checkbox" id="auth-remember" class="accent-[#C5A059] rounded">
+            <span class="text-ivory-300 text-[11px]">Keep session authorized</span>
+          </label>
+          <span class="text-[10px] text-gold-400/70">Default: Super Admin</span>
+        </div>
+
+        <button 
+          type="submit" 
+          id="auth-submit-btn"
+          class="w-full py-3 bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:from-gold-400 hover:to-gold-300 text-forest-950 font-bold text-xs uppercase tracking-widest rounded-lg shadow-lg hover:shadow-gold-500/20 transition flex items-center justify-center space-x-2 cursor-pointer"
+        >
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Authorize Executive Session</span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-forest-800 text-center space-y-2">
+        <div class="flex items-center justify-center space-x-4 text-[10px] text-ivory-400">
+          <span class="flex items-center space-x-1">
+            <i data-lucide="lock" class="w-3 h-3 text-gold-400"></i>
+            <span>TLS 1.3 / 256-Bit</span>
+          </span>
+          <span>•</span>
+          <span class="flex items-center space-x-1">
+            <i data-lucide="server" class="w-3 h-3 text-gold-400"></i>
+            <span>Zero-Trust Gate</span>
+          </span>
+          <span>•</span>
+          <span class="flex items-center space-x-1">
+            <i data-lucide="activity" class="w-3 h-3 text-gold-400"></i>
+            <span>Encrypted Ledger</span>
+          </span>
+        </div>
+        <p class="text-[10px] text-ivory-500">
+          System Administrator ID: <span class="text-gold-400 font-mono">admin@iconiclandmark.com</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN APPLICATION WORKSPACE -->
+  <div id="admin-app" class="flex w-full h-screen overflow-hidden">
+
+  <!-- MOBILE SIDEBAR OVERLAY -->
+  <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden"></div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-50 w-64 bg-forest-950 border-r border-gold-500/20 flex flex-col justify-between shrink-0 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out">
+    <div>
+      <!-- Brand Insignia -->
+      <div class="h-16 flex items-center justify-between px-5 border-b border-forest-800 bg-forest-900/60">
+        <a href="#dashboard" onclick="switchTab('dashboard')" class="flex items-center space-x-2">
+          <img src="images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-8 w-auto object-contain">
+        </a>
+        <button onclick="toggleSidebar()" class="md:hidden text-ivory-400 hover:text-gold-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Logically Reorganized Navigation Groups -->
+      <nav class="p-3 space-y-5 overflow-y-auto max-h-[calc(100vh-140px)]">
+
+        <!-- 1. Executive Overview -->
+        <div class="space-y-1">
+          <span class="px-3 text-[10px] uppercase tracking-widest text-gold-500/80 font-bold">Executive Overview</span>
+          <a href="#dashboard" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-active flex items-center justify-between px-3 py-2 rounded text-ivory-300 hover:bg-forest-900/60 transition">
+            <div class="flex items-center space-x-2.5">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Operations Dashboard</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 2. Identity & Compliance (KYC) -->
+        <div class="space-y-1">
+          <span class="px-3 text-[10px] uppercase tracking-widest text-gold-500/80 font-bold">Identity & Compliance</span>
+          <a href="#kyc" onclick="switchTab('kyc')" id="nav-kyc" class="flex items-center justify-between px-3 py-2 rounded text-ivory-400 hover:text-ivory-100 hover:bg-forest-900/60 transition">
+            <div class="flex items-center space-x-2.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+              <span>KYC Verifications</span>
+            </div>
+            <span id="badge-kyc-pending" class="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40">3 Pending</span>
+          </a>
+        </div>
+
+        <!-- 3. Commercial & Leads CRM -->
+        <div class="space-y-1">
+          <span class="px-3 text-[10px] uppercase tracking-widest text-gold-500/80 font-bold">Commercial & CRM</span>
+          <a href="#leads" onclick="switchTab('leads')" id="nav-leads" class="flex items-center justify-between px-3 py-2 rounded text-ivory-400 hover:text-ivory-100 hover:bg-forest-900/60 transition">
+            <div class="flex items-center space-x-2.5">
+              <i data-lucide="filter" class="w-4 h-4 text-blue-400"></i>
+              <span>Platform Enquiries & Leads</span>
+            </div>
+            <span class="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/40">9 Active</span>
+          </a>
+        </div>
+
+        <!-- 4. Hospitality Operations (PMS) -->
+        <div class="space-y-1">
+          <span class="px-3 text-[10px] uppercase tracking-widest text-gold-500/80 font-bold">Hospitality PMS</span>
+          <a href="#bookings" onclick="switchTab('bookings')" id="nav-bookings" class="flex items-center justify-between px-3 py-2 rounded text-ivory-400 hover:text-ivory-100 hover:bg-forest-900/60 transition">
+            <div class="flex items-center space-x-2.5">
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              <span>All Bookings Ledger</span>
+            </div>
+          </a>
+          <button onclick="openManualReservationModal()" class="w-full text-left flex items-center space-x-2.5 px-3 py-2 text-gold-400 hover:bg-gold-500/10 rounded transition font-medium">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Channel B Reservation</span>
+          </button>
+          <a href="#properties" onclick="switchTab('properties')" id="nav-properties" class="flex items-center space-x-2.5 px-3 py-2 text-ivory-400 hover:text-ivory-100 hover:bg-forest-900/60 rounded transition">
+            <i data-lucide="building-2" class="w-4 h-4"></i>
+            <span>Properties & Suites</span>
+          </a>
+        </div>
+
+        <!-- 5. Human Resources & Directory -->
+        <div class="space-y-1">
+          <span class="px-3 text-[10px] uppercase tracking-widest text-gold-500/80 font-bold">Human Resources</span>
+          <a href="#users" onclick="switchTab('users')" id="nav-users" class="flex items-center justify-between px-3 py-2 rounded text-ivory-400 hover:text-ivory-100 hover:bg-forest-900/60 transition">
+            <div class="flex items-center space-x-2.5">
+              <i data-lucide="users" class="w-4 h-4 text-purple-400"></i>
+              <span>User Classification & Staff</span>
+            </div>
+            <span class="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40">14 Staff</span>
+          </a>
+        </div>
+
+        <!-- 6. Finance & Reports -->
+        <div class="space-y-1">
+          <span class="px-3 text-[10px] uppercase tracking-widest text-gold-500/80 font-bold">Finance & Accounting</span>
+          <a href="#sales-summary" onclick="switchTab('sales-summary')" id="nav-sales-summary" class="flex items-center justify-between px-3 py-2 rounded text-ivory-400 hover:text-ivory-100 hover:bg-forest-900/60 transition">
+            <div class="flex items-center space-x-2.5">
+              <i data-lucide="presentation" class="w-4 h-4 text-green-400"></i>
+              <span>Sales Summary</span>
+            </div>
+          </a>
+          <a href="report.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded text-gold-300 hover:text-gold-200 hover:bg-forest-900/60 transition group">
+            <div class="flex items-center space-x-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-gold-400"></i>
+              <span>View Full Report</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100"></i>
+          </a>
+        </div>
+
+      </nav>
+    </div>
+
+    <!-- User Profile & Back to Public Website -->
+    <div class="p-3 border-t border-forest-800 bg-forest-900/60 space-y-2.5 shrink-0">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-8 h-8 rounded-full bg-gold-500/20 border border-gold-400 flex items-center justify-center text-gold-300 font-bold text-xs shrink-0">
+          MD
+        </div>
+        <div class="truncate">
+          <span class="font-medium text-ivory-100 block text-xs truncate">Managing Director</span>
+          <span class="text-[10px] text-ivory-400 block truncate">director@iconiclandmark.com</span>
+        </div>
+      </div>
+      <a href="index.html" target="_blank" rel="noopener noreferrer" class="w-full py-1.5 px-2 bg-forest-800/80 hover:bg-forest-700 text-ivory-200 border border-gold-500/30 text-[10px] uppercase tracking-wider block text-center rounded transition" title="Open Luxury Website in New Tab">
+        &larr; View Luxury Public Website
+      </a>
+      <button onclick="logoutAdmin()" class="w-full py-1.5 px-2 bg-red-950/40 hover:bg-red-900/60 text-red-200 border border-red-500/30 text-[10px] uppercase tracking-wider flex items-center justify-center space-x-1.5 rounded transition cursor-pointer">
+        <i data-lucide="log-out" class="w-3 h-3"></i>
+        <span>Secure Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 flex flex-col overflow-hidden bg-forest-950">
+
+    <!-- TOP APPLICATION BAR -->
+    <header class="h-16 border-b border-gold-500/20 bg-forest-900/70 backdrop-blur-md px-4 md:px-6 flex items-center justify-between shrink-0">
+      <div class="flex items-center space-x-3">
+        <button onclick="toggleSidebar()" class="md:hidden text-ivory-300 hover:text-gold-400 p-1">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <!-- Property Switcher -->
+        <div class="flex items-center space-x-2 bg-forest-950 border border-gold-500/30 px-3 py-1.5 rounded">
+          <i data-lucide="building" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
+          <select id="property-filter" onchange="filterPropertyData(this.value)" class="bg-transparent text-xs text-ivory-100 focus:outline-none cursor-pointer">
+            <option value="all" selected>All Properties (Portfolio Wide - 4 Estates)</option>
+            <option value="coxsbazar">Iconic Landmark Bayview Resort, Cox's Bazar</option>
+            <option value="sylhet">Iconic Landmark Heritage Resort & Spa, Sylhet</option>
+            <option value="krishibari">Krishibari Eco-Resort & Agro Farm, Gazipur</option>
+            <option value="dhaka">Iconic Landmark Royal Enclave, Dhaka</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <button onclick="openManualReservationModal()" class="px-3.5 py-1.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 rounded shadow transition">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Channel B Reservation</span>
+        </button>
+
+        <a href="report.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-gold-500/40 text-gold-300 hover:bg-gold-500/10 text-xs flex items-center space-x-1.5 rounded transition">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">View Report (New Tab)</span>
+        </a>
+
+        <button onclick="logoutAdmin()" class="px-3 py-1.5 border border-red-500/40 text-red-300 hover:bg-red-500/10 text-xs flex items-center space-x-1.5 rounded transition cursor-pointer" title="Sign out of administrative session">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: OPERATIONS DASHBOARD -->
+    <div id="view-dashboard" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+
+      <!-- DYNAMIC KPI STATS CARDS WITH CLICKABLE NAVIGATION -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+
+        <!-- Stat 1: Total Revenue -->
+        <div onclick="switchTab('sales-summary')" class="p-4 bg-forest-900 border border-gold-500/20 rounded hover:border-gold-400 cursor-pointer transition group">
+          <div class="flex justify-between items-start text-ivory-400">
+            <span class="text-[10px] uppercase tracking-wider group-hover:text-gold-300">Gross Revenue</span>
+            <i data-lucide="trending-up" class="w-4 h-4 text-green-400"></i>
+          </div>
+          <div id="kpi-revenue" class="font-serif text-xl md:text-2xl text-gold-300 font-bold mt-1">BDT 4,850,000</div>
+          <div id="kpi-revenue-sub" class="text-[9px] text-green-400 mt-1 flex items-center space-x-1">
+            <span>+18.4%</span>
+            <span class="text-ivory-500">verified ledger &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Stat 2: Active Employees (Clickable) -->
+        <div onclick="switchTab('users', 'employee')" class="p-4 bg-forest-900 border border-purple-500/30 rounded hover:border-purple-400 cursor-pointer transition group">
+          <div class="flex justify-between items-start text-ivory-400">
+            <span class="text-[10px] uppercase tracking-wider group-hover:text-purple-300">Active Staff</span>
+            <i data-lucide="user-check" class="w-4 h-4 text-purple-400"></i>
+          </div>
+          <div id="kpi-staff" class="font-serif text-xl md:text-2xl text-ivory-100 font-bold mt-1">14 Employees</div>
+          <div id="kpi-staff-sub" class="text-[9px] text-purple-300 mt-1 flex items-center space-x-1">
+            <span>5 departments</span>
+            <span class="text-ivory-500">(Click to view)</span>
+          </div>
+        </div>
+
+        <!-- Stat 3: Registered Clients (Clickable) -->
+        <div onclick="switchTab('users', 'client')" class="p-4 bg-forest-900 border border-blue-500/30 rounded hover:border-blue-400 cursor-pointer transition group">
+          <div class="flex justify-between items-start text-ivory-400">
+            <span class="text-[10px] uppercase tracking-wider group-hover:text-blue-300">Registered Clients</span>
+            <i data-lucide="users" class="w-4 h-4 text-blue-400"></i>
+          </div>
+          <div id="kpi-clients" class="font-serif text-xl md:text-2xl text-ivory-100 font-bold mt-1">128 Guests</div>
+          <div id="kpi-clients-sub" class="text-[9px] text-blue-300 mt-1 flex items-center space-x-1">
+            <span>VIP directory</span>
+            <span class="text-ivory-500">(Click to view)</span>
+          </div>
+        </div>
+
+        <!-- Stat 4: Open Leads Pipeline (Clickable) -->
+        <div onclick="switchTab('leads')" class="p-4 bg-forest-900 border border-amber-500/30 rounded hover:border-amber-400 cursor-pointer transition group">
+          <div class="flex justify-between items-start text-ivory-400">
+            <span class="text-[10px] uppercase tracking-wider group-hover:text-amber-300">Enquiries / Leads</span>
+            <i data-lucide="filter" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div id="kpi-leads" class="font-serif text-xl md:text-2xl text-amber-300 font-bold mt-1">9 Active</div>
+          <div id="kpi-leads-sub" class="text-[9px] text-amber-400 mt-1 flex items-center space-x-1">
+            <span>BDT 1.48M pipeline &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Stat 5: Pending KYC Audits (Clickable) -->
+        <div onclick="switchTab('kyc')" class="p-4 bg-forest-900 border border-red-500/30 rounded hover:border-red-400 cursor-pointer transition group">
+          <div class="flex justify-between items-start text-ivory-400">
+            <span class="text-[10px] uppercase tracking-wider group-hover:text-red-300">Pending KYC</span>
+            <i data-lucide="shield-alert" class="w-4 h-4 text-red-400"></i>
+          </div>
+          <div id="stat-pending-kyc" class="font-serif text-xl md:text-2xl text-red-300 font-bold mt-1">3 Verifications</div>
+          <div class="text-[9px] text-red-400 mt-1 flex items-center space-x-1">
+            <span>Needs approval &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Stat 6: Live Occupancy -->
+        <div class="p-4 bg-forest-900 border border-gold-500/20 rounded">
+          <div class="flex justify-between items-start text-ivory-400">
+            <span class="text-[10px] uppercase tracking-wider">Live Occupancy</span>
+            <i data-lucide="pie-chart" class="w-4 h-4 text-gold-400"></i>
+          </div>
+          <div id="kpi-occupancy" class="font-serif text-xl md:text-2xl text-ivory-100 font-bold mt-1">83.3%</div>
+          <div id="kpi-occupancy-sub" class="text-[9px] text-ivory-400 mt-1">
+            <span>20 of 24 suites occupied</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT ACTIVITY SPLIT: LIVE RESERVATIONS & LEADS PIPELINE -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Live PMS Bookings (2 Cols) -->
+        <div class="lg:col-span-2 bg-forest-900 border border-gold-500/20 rounded p-5 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b border-forest-800">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="calendar" class="w-4 h-4 text-gold-400"></i>
+              <h3 id="pms-feed-title" class="font-serif text-lg font-bold text-ivory-100">Live PMS Reservations Feed</h3>
+            </div>
+            <button onclick="switchTab('bookings')" class="text-[10px] uppercase tracking-wider text-gold-400 hover:text-gold-300">View All Bookings &rarr;</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-[10px] uppercase tracking-wider text-gold-500 border-b border-forest-800 pb-2">
+                <tr>
+                  <th class="pb-2">Reference</th>
+                  <th class="pb-2">Guest</th>
+                  <th class="pb-2">Suite</th>
+                  <th class="pb-2">Channel</th>
+                  <th class="pb-2 text-right">Amount</th>
+                  <th class="pb-2 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="pms-reservations-tbody" class="divide-y divide-forest-800/60 text-ivory-300">
+                <tr>
+                  <td class="py-2.5 font-bold text-gold-300">ILB-202611-0001</td>
+                  <td class="py-2.5">Rahim Chowdhury</td>
+                  <td class="py-2.5">Villa 101</td>
+                  <td class="py-2.5"><span class="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 text-[9px]">Channel A</span></td>
+                  <td class="py-2.5 text-right font-medium text-ivory-100">BDT 135,000</td>
+                  <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 text-[10px] font-semibold">Confirmed</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 font-bold text-gold-300">ILB-202611-0002</td>
+                  <td class="py-2.5">Ambassador Smith</td>
+                  <td class="py-2.5">Villa 102</td>
+                  <td class="py-2.5"><span class="px-1.5 py-0.5 rounded bg-gold-500/10 text-gold-400 text-[9px]">Channel B</span></td>
+                  <td class="py-2.5 text-right font-medium text-ivory-100">BDT 168,750</td>
+                  <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 text-[10px] font-semibold">Confirmed</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 font-bold text-gold-300">ILB-202611-0003</td>
+                  <td class="py-2.5">Mahmudul Hasan</td>
+                  <td class="py-2.5">Royal Suite 201</td>
+                  <td class="py-2.5"><span class="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 text-[9px]">Channel A</span></td>
+                  <td class="py-2.5 text-right font-medium text-ivory-100">BDT 82,500</td>
+                  <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 text-[10px] font-semibold">Confirmed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Leads Feed (1 Col) -->
+        <div class="bg-forest-900 border border-gold-500/20 rounded p-5 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b border-forest-800">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+              <h3 class="font-serif text-lg font-bold text-ivory-100">Recent Platform Leads</h3>
+            </div>
+            <button onclick="switchTab('leads')" class="text-[10px] uppercase tracking-wider text-gold-400 hover:text-gold-300">CRM &rarr;</button>
+          </div>
+          <div class="space-y-3">
+            <div class="p-3 bg-forest-950/60 rounded border border-forest-800 space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-bold text-ivory-100">Tanvir Ahmed</span>
+                <span class="text-gold-400 font-bold">BDT 320,000</span>
+              </div>
+              <p class="text-[11px] text-ivory-400">Corporate Retreat Inquiry (15 Deluxe Suites, 3 Nights)</p>
+              <div class="flex justify-between items-center text-[10px] pt-1 text-ivory-500">
+                <span class="text-blue-400">Via Website Form</span>
+                <span class="text-amber-400 font-semibold">Stage: Qualified</span>
+              </div>
+            </div>
+            <div class="p-3 bg-forest-950/60 rounded border border-forest-800 space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-bold text-ivory-100">Farhana Kabir</span>
+                <span class="text-gold-400 font-bold">BDT 180,000</span>
+              </div>
+              <p class="text-[11px] text-ivory-400">Family Wedding Villa Booking (Villa 101 & 102)</p>
+              <div class="flex justify-between items-center text-[10px] pt-1 text-ivory-500">
+                <span class="text-green-400">Via WhatsApp</span>
+                <span class="text-green-400 font-semibold">Stage: Proposal Sent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TAB 2: KYC VERIFICATION CENTER -->
+    <div id="view-kyc" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-forest-800">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ivory-100">Identity & KYC Verification Queue</h2>
+          <p class="text-xs text-ivory-400">Review National IDs, Passports, and Trade Licenses for registered guests and staff.</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xs text-ivory-400">Status Filter:</span>
+          <select id="kyc-filter" onchange="filterKycTable(this.value)" class="bg-forest-900 border border-gold-500/30 text-xs text-ivory-100 px-3 py-1.5 rounded focus:outline-none">
+            <option value="all">All Documents (6)</option>
+            <option value="pending" selected>Pending Review (3)</option>
+            <option value="verified">Verified (2)</option>
+            <option value="rejected">Rejected (1)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KYC TABLE -->
+      <div class="bg-forest-900 border border-gold-500/20 rounded overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-forest-950 text-gold-500 uppercase text-[10px] tracking-wider border-b border-forest-800">
+              <tr>
+                <th class="px-5 py-3">ID / Document Number</th>
+                <th class="px-5 py-3">Full Name</th>
+                <th class="px-5 py-3">Document Type</th>
+                <th class="px-5 py-3">User Role</th>
+                <th class="px-5 py-3">Submitted</th>
+                <th class="px-5 py-3 text-center">Status</th>
+                <th class="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="kyc-table-body" class="divide-y divide-forest-800/60 text-ivory-300">
+              <!-- Row 1 -->
+              <tr class="hover:bg-forest-850 transition" data-status="pending" id="kyc-row-1">
+                <td class="px-5 py-3 font-bold text-gold-300 font-mono">NID-198500293847</td>
+                <td class="px-5 py-3 font-medium text-ivory-100">Tariqul Islam</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">National ID</span></td>
+                <td class="px-5 py-3">Corporate Guest</td>
+                <td class="px-5 py-3 text-ivory-500">2026-11-29 14:20</td>
+                <td class="px-5 py-3 text-center">
+                  <span class="status-badge px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-semibold">Pending Review</span>
+                </td>
+                <td class="px-5 py-3 text-right space-x-2">
+                  <button onclick="inspectKycDocument('Tariqul Islam', 'NID-198500293847', 'National ID (Smart Card)', 'Bangladeshi', 1)" class="px-2.5 py-1 bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 rounded border border-gold-500/30">
+                    Inspect
+                  </button>
+                  <button onclick="quickApproveKyc(1)" class="px-2.5 py-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 rounded border border-green-500/30">
+                    Approve
+                  </button>
+                  <button onclick="openRejectKycModal(1)" class="px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 rounded border border-red-500/30">
+                    Reject
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr class="hover:bg-forest-850 transition" data-status="pending" id="kyc-row-2">
+                <td class="px-5 py-3 font-bold text-gold-300 font-mono">P-A09382104</td>
+                <td class="px-5 py-3 font-medium text-ivory-100">Sarah Jenkins</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Passport</span></td>
+                <td class="px-5 py-3">Reservation Manager</td>
+                <td class="px-5 py-3 text-ivory-500">2026-11-28 10:15</td>
+                <td class="px-5 py-3 text-center">
+                  <span class="status-badge px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-semibold">Pending Review</span>
+                </td>
+                <td class="px-5 py-3 text-right space-x-2">
+                  <button onclick="inspectKycDocument('Sarah Jenkins', 'P-A09382104', 'British Passport', 'British', 2)" class="px-2.5 py-1 bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 rounded border border-gold-500/30">
+                    Inspect
+                  </button>
+                  <button onclick="quickApproveKyc(2)" class="px-2.5 py-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 rounded border border-green-500/30">
+                    Approve
+                  </button>
+                  <button onclick="openRejectKycModal(2)" class="px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 rounded border border-red-500/30">
+                    Reject
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr class="hover:bg-forest-850 transition" data-status="pending" id="kyc-row-3">
+                <td class="px-5 py-3 font-bold text-gold-300 font-mono">TL-SYL-2026-992</td>
+                <td class="px-5 py-3 font-medium text-ivory-100">Sylhet Luxury Travels Ltd.</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Trade License</span></td>
+                <td class="px-5 py-3">Travel Partner / Agent</td>
+                <td class="px-5 py-3 text-ivory-500">2026-11-27 16:40</td>
+                <td class="px-5 py-3 text-center">
+                  <span class="status-badge px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-semibold">Pending Review</span>
+                </td>
+                <td class="px-5 py-3 text-right space-x-2">
+                  <button onclick="inspectKycDocument('Sylhet Luxury Travels Ltd.', 'TL-SYL-2026-992', 'Trade License', 'Bangladeshi', 3)" class="px-2.5 py-1 bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 rounded border border-gold-500/30">
+                    Inspect
+                  </button>
+                  <button onclick="quickApproveKyc(3)" class="px-2.5 py-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 rounded border border-green-500/30">
+                    Approve
+                  </button>
+                  <button onclick="openRejectKycModal(3)" class="px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 rounded border border-red-500/30">
+                    Reject
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4 (Verified) -->
+              <tr class="hover:bg-forest-850 transition" data-status="verified" id="kyc-row-4">
+                <td class="px-5 py-3 font-bold text-gold-300 font-mono">NID-197800459201</td>
+                <td class="px-5 py-3 font-medium text-ivory-100">Rahim Chowdhury</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">National ID</span></td>
+                <td class="px-5 py-3">VIP Guest</td>
+                <td class="px-5 py-3 text-ivory-500">2026-11-25 11:00</td>
+                <td class="px-5 py-3 text-center">
+                  <span class="status-badge px-2 py-0.5 rounded bg-green-500/20 text-green-400 border border-green-500/30 text-[10px] font-semibold">Verified</span>
+                </td>
+                <td class="px-5 py-3 text-right">
+                  <button onclick="inspectKycDocument('Rahim Chowdhury', 'NID-197800459201', 'National ID (Smart Card)', 'Bangladeshi', 4)" class="px-2.5 py-1 bg-forest-800 text-ivory-300 rounded hover:bg-forest-700">
+                    View Audit
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PLATFORM ENQUIRIES & LEADS CRM -->
+    <div id="view-leads" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-forest-800">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ivory-100">Commercial Pipeline & Leads CRM</h2>
+          <p class="text-xs text-ivory-400">Track and convert incoming website enquiries, phone calls, and VIP requests into confirmed reservations.</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xs text-ivory-400">Pipeline Stage:</span>
+          <select id="lead-stage-filter" onchange="filterLeadsTable(this.value)" class="bg-forest-900 border border-gold-500/30 text-xs text-ivory-100 px-3 py-1.5 rounded focus:outline-none">
+            <option value="all">All Stages (9)</option>
+            <option value="new">New (3)</option>
+            <option value="qualified">Qualified (2)</option>
+            <option value="proposal">Proposal Sent (2)</option>
+            <option value="won">Won (2)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- LEADS TABLE -->
+      <div class="bg-forest-900 border border-gold-500/20 rounded overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-forest-950 text-gold-500 uppercase text-[10px] tracking-wider border-b border-forest-800">
+              <tr>
+                <th class="px-5 py-3">Lead Name</th>
+                <th class="px-5 py-3">Source</th>
+                <th class="px-5 py-3">Requested Experience</th>
+                <th class="px-5 py-3">Est. Value</th>
+                <th class="px-5 py-3">Follow-up Due</th>
+                <th class="px-5 py-3">Stage</th>
+                <th class="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table-body" class="divide-y divide-forest-800/60 text-ivory-300">
+              <!-- Lead 1 -->
+              <tr data-stage="new" class="hover:bg-forest-850 transition">
+                <td class="px-5 py-3">
+                  <span class="font-bold text-ivory-100 block">Tanvir Ahmed</span>
+                  <span class="text-[10px] text-ivory-500">tanvir.ahmed@apex-corp.com | +8801711002233</span>
+                </td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">Website Form</span></td>
+                <td class="px-5 py-3">Corporate Annual Board Retreat (15 Suites)</td>
+                <td class="px-5 py-3 font-bold text-gold-300">BDT 450,000</td>
+                <td class="px-5 py-3 text-amber-400 font-medium">Tomorrow, 11:00 AM</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 font-semibold text-[10px]">New Lead</span></td>
+                <td class="px-5 py-3 text-right space-x-2">
+                  <button onclick="openLeadModal('Tanvir Ahmed', 'Apex Holdings Ltd.', 'BDT 450,000', 'tanvir.ahmed@apex-corp.com', 'Corporate Annual Board Retreat')" class="px-2.5 py-1 bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 rounded border border-gold-500/30">Details</button>
+                  <button onclick="openManualReservationModal('Tanvir Ahmed', 'tanvir.ahmed@apex-corp.com')" class="px-2.5 py-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 rounded border border-green-500/30">Convert to Booking</button>
+                </td>
+              </tr>
+
+              <!-- Lead 2 -->
+              <tr data-stage="qualified" class="hover:bg-forest-850 transition">
+                <td class="px-5 py-3">
+                  <span class="font-bold text-ivory-100 block">Farhana Kabir</span>
+                  <span class="text-[10px] text-ivory-500">farhana.k@gmail.com | +8801819998877</span>
+                </td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-green-500/20 text-green-300 border border-green-500/30">WhatsApp Business</span></td>
+                <td class="px-5 py-3">Luxury Wedding Anniversary (Presidential Villa)</td>
+                <td class="px-5 py-3 font-bold text-gold-300">BDT 135,000</td>
+                <td class="px-5 py-3 text-ivory-400">Dec 02, 2026</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold text-[10px]">Qualified</span></td>
+                <td class="px-5 py-3 text-right space-x-2">
+                  <button onclick="openLeadModal('Farhana Kabir', 'Private VIP', 'BDT 135,000', 'farhana.k@gmail.com', 'Wedding Anniversary in Presidential Villa')" class="px-2.5 py-1 bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 rounded border border-gold-500/30">Details</button>
+                  <button onclick="openManualReservationModal('Farhana Kabir', 'farhana.k@gmail.com')" class="px-2.5 py-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 rounded border border-green-500/30">Convert to Booking</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: USER CLASSIFICATION & STAFF DIRECTORY -->
+    <div id="view-users" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-forest-800">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ivory-100">User Classification & Staff Directory</h2>
+          <p class="text-xs text-ivory-400">Centralized database classification distinguishing internal staff/employees from registered guests and partners.</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xs text-ivory-400">Classification:</span>
+          <select id="user-class-filter" onchange="filterUsersTable(this.value)" class="bg-forest-900 border border-gold-500/30 text-xs text-ivory-100 px-3 py-1.5 rounded focus:outline-none">
+            <option value="all">All Classifications (142)</option>
+            <option value="employee" selected>Internal Staff & Employees (14)</option>
+            <option value="client">Registered Guests & Clients (128)</option>
+            <option value="agent">Travel Agents & Partners (4)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- DEPARTMENTAL SUMMARY CARDS -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="p-3 bg-forest-900 border border-forest-800 rounded">
+          <span class="text-[10px] text-ivory-500 uppercase">Executive Office</span>
+          <p class="text-lg font-bold text-gold-300 mt-1">2 Staff</p>
+        </div>
+        <div class="p-3 bg-forest-900 border border-forest-800 rounded">
+          <span class="text-[10px] text-ivory-500 uppercase">Front Desk / Concierge</span>
+          <p class="text-lg font-bold text-gold-300 mt-1">4 Staff</p>
+        </div>
+        <div class="p-3 bg-forest-900 border border-forest-800 rounded">
+          <span class="text-[10px] text-ivory-500 uppercase">Housekeeping & Butler</span>
+          <p class="text-lg font-bold text-gold-300 mt-1">4 Staff</p>
+        </div>
+        <div class="p-3 bg-forest-900 border border-forest-800 rounded">
+          <span class="text-[10px] text-ivory-500 uppercase">Sales & Reservations</span>
+          <p class="text-lg font-bold text-gold-300 mt-1">3 Staff</p>
+        </div>
+        <div class="p-3 bg-forest-900 border border-forest-800 rounded">
+          <span class="text-[10px] text-ivory-500 uppercase">Finance & Accounting</span>
+          <p class="text-lg font-bold text-gold-300 mt-1">1 Staff</p>
+        </div>
+      </div>
+
+      <!-- USERS TABLE -->
+      <div class="bg-forest-900 border border-gold-500/20 rounded overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-forest-950 text-gold-500 uppercase text-[10px] tracking-wider border-b border-forest-800">
+              <tr>
+                <th class="px-5 py-3">Employee / User ID</th>
+                <th class="px-5 py-3">Full Name</th>
+                <th class="px-5 py-3">Classification</th>
+                <th class="px-5 py-3">Department</th>
+                <th class="px-5 py-3">System Role</th>
+                <th class="px-5 py-3">Assigned Property</th>
+                <th class="px-5 py-3 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body" class="divide-y divide-forest-800/60 text-ivory-300">
+              <tr data-class="employee" class="hover:bg-forest-850 transition">
+                <td class="px-5 py-3 font-mono text-gold-300 font-bold">IL-EMP-001</td>
+                <td class="px-5 py-3">
+                  <span class="font-bold text-ivory-100 block">General Manager</span>
+                  <span class="text-[10px] text-ivory-500">gm@iconiclandmark.com</span>
+                </td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Staff / Employee</span></td>
+                <td class="px-5 py-3">Executive Office</td>
+                <td class="px-5 py-3 text-ivory-200 font-medium">General Manager</td>
+                <td class="px-5 py-3 text-ivory-400">Iconic Landmark Resort Sylhet</td>
+                <td class="px-5 py-3 text-center"><span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-semibold">Active</span></td>
+              </tr>
+              <tr data-class="employee" class="hover:bg-forest-850 transition">
+                <td class="px-5 py-3 font-mono text-gold-300 font-bold">IL-EMP-002</td>
+                <td class="px-5 py-3">
+                  <span class="font-bold text-ivory-100 block">Sarah Jenkins</span>
+                  <span class="text-[10px] text-ivory-500">sarah@iconiclandmark.com</span>
+                </td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Staff / Employee</span></td>
+                <td class="px-5 py-3">Sales & Reservations</td>
+                <td class="px-5 py-3 text-ivory-200 font-medium">Reservation Manager</td>
+                <td class="px-5 py-3 text-ivory-400">Portfolio Wide</td>
+                <td class="px-5 py-3 text-center"><span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-semibold">Active</span></td>
+              </tr>
+              <tr data-class="client" class="hover:bg-forest-850 transition">
+                <td class="px-5 py-3 font-mono text-gold-300 font-bold">IL-GST-104</td>
+                <td class="px-5 py-3">
+                  <span class="font-bold text-ivory-100 block">Rahim Chowdhury</span>
+                  <span class="text-[10px] text-ivory-500">rahim@example.com</span>
+                </td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">Registered Client</span></td>
+                <td class="px-5 py-3">—</td>
+                <td class="px-5 py-3 text-ivory-400">Portal Guest</td>
+                <td class="px-5 py-3 text-ivory-400">Sylhet Resort</td>
+                <td class="px-5 py-3 text-center"><span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-semibold">Verified</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SALES SUMMARY -->
+    <div id="view-sales-summary" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-forest-800">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ivory-100">Enterprise Sales & Revenue Summary</h2>
+          <p class="text-xs text-ivory-400">Real database aggregated financial ledger with gateway settlements and invoice reconciliation.</p>
+        </div>
+        <!-- PROMINENT VIEW REPORT IN NEW TAB BUTTON -->
+        <div class="flex items-center space-x-3">
+          <a href="report.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-2 rounded shadow transition">
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            <span>View Full Report (New Tab)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- SALES METRICS -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 bg-forest-900 border border-gold-500/20 rounded">
+          <span class="text-[10px] uppercase tracking-wider text-ivory-400">Gross Verified Revenue</span>
+          <div class="font-serif text-2xl text-gold-300 font-bold mt-1">BDT 4,850,000</div>
+          <span class="text-[10px] text-green-400">100% verified receipts</span>
+        </div>
+        <div class="p-4 bg-forest-900 border border-gold-500/20 rounded">
+          <span class="text-[10px] uppercase tracking-wider text-ivory-400">Net Settled Revenue</span>
+          <div class="font-serif text-2xl text-ivory-100 font-bold mt-1">BDT 4,715,000</div>
+          <span class="text-[10px] text-ivory-500">Less refunds (BDT 135,000)</span>
+        </div>
+        <div class="p-4 bg-forest-900 border border-gold-500/20 rounded">
+          <span class="text-[10px] uppercase tracking-wider text-ivory-400">Average Daily Rate (ADR)</span>
+          <div class="font-serif text-2xl text-ivory-100 font-bold mt-1">BDT 45,000</div>
+          <span class="text-[10px] text-ivory-500">Across 108 room nights</span>
+        </div>
+        <div class="p-4 bg-forest-900 border border-gold-500/20 rounded">
+          <span class="text-[10px] uppercase tracking-wider text-ivory-400">Collection Efficiency</span>
+          <div class="font-serif text-2xl text-green-400 font-bold mt-1">98.2%</div>
+          <span class="text-[10px] text-green-400">Only BDT 85,000 pending</span>
+        </div>
+      </div>
+
+      <!-- GATEWAY BREAKDOWN & MONTHLY PROGRESSION -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- 1. Cox's Bazar -->
+        <div class="bg-forest-900 border border-gold-500/20 rounded-lg overflow-hidden flex flex-col justify-between hover:border-gold-400 transition shadow-xl">
+          <div>
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Cox's Bazar Bayview" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-3 left-3 flex gap-2">
+                <span class="px-2 py-0.5 rounded bg-blue-900/90 text-blue-200 text-[10px] font-semibold border border-blue-400/30">Direct Sea View</span>
+                <span class="px-2 py-0.5 rounded bg-forest-950/90 text-gold-300 text-[10px] font-semibold border border-gold-400/30">Inani Beach (0m)</span>
+              </div>
+              <div class="absolute bottom-3 left-3 text-xs text-ivory-200 flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Marine Drive Coastal Highway, Cox's Bazar</span>
+              </div>
+            </div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-ivory-100">Iconic Landmark Bayview Resort & Residences</h3>
+                  <p class="text-[11px] text-ivory-400">Pristine Oceanfront Sanctuary · 18 Sunset Villas</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-semibold">Operational</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs py-2 bg-forest-950/60 rounded border border-forest-800">
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Units</span>
+                  <span class="font-bold text-gold-300">18 Villas</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Occupancy</span>
+                  <span class="font-bold text-green-400">83.3%</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">ADR</span>
+                  <span class="font-bold text-ivory-100">BDT 45,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+            <a href="property-coxsbazar.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
+              <span>Preview Public Experience</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded border border-forest-700">Manage Suites</button>
+          </div>
+        </div>
+
+        <!-- 2. Sylhet -->
+        <div class="bg-forest-900 border border-gold-500/20 rounded-lg overflow-hidden flex flex-col justify-between hover:border-gold-400 transition shadow-xl">
+          <div>
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Sylhet Resort" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-3 left-3 flex gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-900/90 text-emerald-200 text-[10px] font-semibold border border-emerald-400/30">Tea Sanctuary</span>
+                <span class="px-2 py-0.5 rounded bg-forest-950/90 text-gold-300 text-[10px] font-semibold border border-gold-400/30">Ayurvedic Spa</span>
+              </div>
+              <div class="absolute bottom-3 left-3 text-xs text-ivory-200 flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Sreemangal Tea Valleys, Sylhet</span>
+              </div>
+            </div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-ivory-100">Iconic Landmark Heritage Resort & Spa</h3>
+                  <p class="text-[11px] text-ivory-400">Tea Estate Sanctuary · 24 Bespoke Teakwood Villas</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-semibold">Operational</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs py-2 bg-forest-950/60 rounded border border-forest-800">
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Units</span>
+                  <span class="font-bold text-gold-300">24 Suites</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Occupancy</span>
+                  <span class="font-bold text-green-400">87.5%</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">ADR</span>
+                  <span class="font-bold text-ivory-100">BDT 32,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+            <a href="property-sylhet.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
+              <span>Preview Public Experience</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded border border-forest-700">Manage Suites</button>
+          </div>
+        </div>
+
+        <!-- 3. Krishi Bari Eco-Resort -->
+        <div class="bg-forest-900 border border-gold-500/20 rounded-lg overflow-hidden flex flex-col justify-between hover:border-gold-400 transition shadow-xl">
+          <div>
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Krishi Bari Eco Resort" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-3 left-3 flex gap-2">
+                <span class="px-2 py-0.5 rounded bg-green-900/90 text-green-200 text-[10px] font-semibold border border-green-400/30">Agro Sanctuary</span>
+                <span class="px-2 py-0.5 rounded bg-forest-950/90 text-gold-300 text-[10px] font-semibold border border-gold-400/30">Lakefront</span>
+              </div>
+              <div class="absolute bottom-3 left-3 text-xs text-ivory-200 flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Krishi Bari Organic Agro-Valley</span>
+              </div>
+            </div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-ivory-100">Iconic Landmark Krishi Bari & Eco Retreat</h3>
+                  <p class="text-[11px] text-ivory-400">Sustainable Agro-Tourism · 12 Lakefront Cottages</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-semibold">Operational</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs py-2 bg-forest-950/60 rounded border border-forest-800">
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Units</span>
+                  <span class="font-bold text-gold-300">12 Cottages</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Occupancy</span>
+                  <span class="font-bold text-green-400">75.0%</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">ADR</span>
+                  <span class="font-bold text-ivory-100">BDT 18,500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+            <a href="property-krishibari.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
+              <span>Preview Public Experience</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded border border-forest-700">Manage Suites</button>
+          </div>
+        </div>
+
+        <!-- 4. Dhaka Metropolis -->
+        <div class="bg-forest-900 border border-gold-500/20 rounded-lg overflow-hidden flex flex-col justify-between hover:border-gold-400 transition shadow-xl">
+          <div>
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Dhaka Grand" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-3 left-3 flex gap-2">
+                <span class="px-2 py-0.5 rounded bg-purple-900/90 text-purple-200 text-[10px] font-semibold border border-purple-400/30">Diplomatic Zone</span>
+                <span class="px-2 py-0.5 rounded bg-forest-950/90 text-gold-300 text-[10px] font-semibold border border-gold-400/30">Helipad</span>
+              </div>
+              <div class="absolute bottom-3 left-3 text-xs text-ivory-200 flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Gulshan-2 Diplomatic Enclave, Dhaka</span>
+              </div>
+            </div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-ivory-100">Iconic Landmark Grand, Dhaka</h3>
+                  <p class="text-[11px] text-ivory-400">Urban Diplomatic Luxury · 45 Penthouses & Suites</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-[10px] font-semibold">Operational</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs py-2 bg-forest-950/60 rounded border border-forest-800">
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Units</span>
+                  <span class="font-bold text-gold-300">45 Suites</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">Occupancy</span>
+                  <span class="font-bold text-green-400">91.1%</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-ivory-500 uppercase block">ADR</span>
+                  <span class="font-bold text-ivory-100">BDT 42,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+            <a href="property-dhaka.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
+              <span>Preview Public Experience</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded border border-forest-700">Manage Suites</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: KYC DOCUMENT INSPECTION -->
+  <div id="kyc-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-forest-900 border border-gold-500/40 rounded-lg max-w-2xl w-full p-6 space-y-5">
+      <div class="flex justify-between items-center border-b border-forest-800 pb-3">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-gold-400"></i>
+          <h3 class="font-serif text-lg font-bold text-ivory-100">Document Verification Inspector</h3>
+        </div>
+        <button onclick="closeKycModal()" class="text-ivory-400 hover:text-gold-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-xs">
+        <div>
+          <span class="text-ivory-500 uppercase text-[10px]">Applicant Name:</span>
+          <p id="modal-kyc-name" class="font-bold text-ivory-100 text-sm mt-0.5"></p>
+        </div>
+        <div>
+          <span class="text-ivory-500 uppercase text-[10px]">Document / ID No:</span>
+          <p id="modal-kyc-number" class="font-mono font-bold text-gold-300 text-sm mt-0.5"></p>
+        </div>
+        <div>
+          <span class="text-ivory-500 uppercase text-[10px]">Document Type:</span>
+          <p id="modal-kyc-type" class="text-ivory-200 mt-0.5"></p>
+        </div>
+        <div>
+          <span class="text-ivory-500 uppercase text-[10px]">Nationality:</span>
+          <p id="modal-kyc-nationality" class="text-ivory-200 mt-0.5"></p>
+        </div>
+      </div>
+
+      <!-- Document Mock Viewers -->
+      <div class="grid grid-cols-2 gap-4 pt-2">
+        <div class="space-y-1">
+          <span class="text-[10px] text-ivory-400">Front Document Photo:</span>
+          <div class="h-40 bg-forest-950 border border-forest-700 rounded flex flex-col items-center justify-center text-ivory-400 p-3 text-center space-y-2">
+            <i data-lucide="image" class="w-8 h-8 text-gold-400"></i>
+            <span class="text-[11px] font-mono text-gold-300">Front_Scan_NID.jpg</span>
+            <span class="text-[9px] text-ivory-500">Government Hologram Verified</span>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <span class="text-[10px] text-ivory-400">Back Document / Verification:</span>
+          <div class="h-40 bg-forest-950 border border-forest-700 rounded flex flex-col items-center justify-center text-ivory-400 p-3 text-center space-y-2">
+            <i data-lucide="image" class="w-8 h-8 text-gold-400"></i>
+            <span class="text-[11px] font-mono text-gold-300">Back_Scan_Address.jpg</span>
+            <span class="text-[9px] text-ivory-500">Barcode & Address Matched</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-end space-x-3 pt-3 border-t border-forest-800">
+        <button onclick="closeKycModal()" class="px-4 py-2 border border-forest-700 text-ivory-300 rounded text-xs hover:bg-forest-800">Cancel</button>
+        <button id="modal-approve-btn" onclick="executeModalApprove()" class="px-4 py-2 bg-green-500 hover:bg-green-400 text-black font-bold rounded text-xs">Verify & Approve</button>
+        <button id="modal-reject-btn" onclick="executeModalReject()" class="px-4 py-2 bg-red-500 hover:bg-red-400 text-white font-bold rounded text-xs">Reject Document</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHANNEL B MANUAL RESERVATION WIZARD -->
+  <div id="manual-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-forest-900 border border-gold-500/40 rounded-lg max-w-lg w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-forest-800 pb-3">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="calendar-plus" class="w-5 h-5 text-gold-400"></i>
+          <h3 class="font-serif text-lg font-bold text-ivory-100">Channel B: Staff Manual Reservation</h3>
+        </div>
+        <button onclick="closeManualModal()" class="text-ivory-400 hover:text-gold-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-ivory-400 mb-1">Guest Full Name</label>
+          <input id="manual-guest-name" type="text" placeholder="e.g. Ambassador Smith" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-ivory-400 mb-1">Email</label>
+            <input id="manual-guest-email" type="email" placeholder="smith@embassy.gov" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-ivory-400 mb-1">Phone</label>
+            <input type="text" placeholder="+8801700000000" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-ivory-400 mb-1">Check-in Date</label>
+            <input type="date" value="2026-12-01" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-ivory-400 mb-1">Check-out Date</label>
+            <input type="date" value="2026-12-04" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block text-ivory-400 mb-1">Suite / Villa Selection</label>
+          <select id="manual-suite-select" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+            <optgroup label="Iconic Landmark Bayview Resort — Cox's Bazar">
+              <option value="Presidential Oceanfront Villa 301 (Cox's Bazar)">Presidential Oceanfront Villa (Villa 301) — BDT 55,000 / night</option>
+              <option value="Beachfront Sunset Suite 302 (Cox's Bazar)">Beachfront Sunset Suite (Suite 302) — BDT 32,000 / night</option>
+            </optgroup>
+            <optgroup label="Grand Valley Tea Resort & Wellness Spa — Sylhet">
+              <option value="Presidential Tea Villa 101 (Sylhet)">Presidential Tea Valley Estate Villa (Villa 101) — BDT 45,000 / night</option>
+              <option value="Royal Rainforest Canopy Suite 201 (Sylhet)">Royal Rainforest Canopy Suite (Suite 201) — BDT 28,000 / night</option>
+            </optgroup>
+            <optgroup label="Krishibari Eco-Resort & Agro Farm — Gazipur">
+              <option value="Lakefront Heritage Cottage 401 (Gazipur)">Lakefront Heritage Cottage (Cottage 401) — BDT 18,500 / night</option>
+              <option value="Artisanal Bamboo Eco-Lodge 402 (Gazipur)">Artisanal Bamboo Eco-Lodge (Lodge 402) — BDT 14,000 / night</option>
+            </optgroup>
+            <optgroup label="Iconic Landmark Royal Enclave & Suites — Dhaka">
+              <option value="Royal Diplomatic Penthouse 501 (Dhaka)">Royal Diplomatic Penthouse Suite (Penthouse 501) — BDT 65,000 / night</option>
+              <option value="Ambassador Executive Suite 502 (Dhaka)">Ambassador Executive Suite (Suite 502) — BDT 38,000 / night</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label class="block text-ivory-400 mb-1">Payment Method & Settlement</label>
+          <select class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+            <option>Bank Wire Transfer (Corporate Account)</option>
+            <option>Front Desk POS / Cash on Arrival</option>
+            <option>Direct VIP Invoice (Net 15 Days)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex justify-end space-x-3 pt-3 border-t border-forest-800">
+        <button onclick="closeManualModal()" class="px-4 py-2 border border-forest-700 text-ivory-300 rounded text-xs">Cancel</button>
+        <button onclick="submitManualReservation()" class="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded text-xs">Confirm Channel B Reservation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APP STATE & NAVIGATION CONTROLLER -->
+  <script>
+    let activeKycId = null;
+    let pendingKycCount = 3;
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobile-overlay');
+      if (sb.classList.contains('-translate-x-full')) {
+        sb.classList.remove('-translate-x-full');
+        ov.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        ov.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabId, filterValue = null) {
+      // Hide all views
+      const views = ['dashboard', 'kyc', 'leads', 'users', 'sales-summary', 'bookings', 'properties'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.add('hidden');
+        const nav = document.getElementById('nav-' + v);
+        if (nav) nav.classList.remove('nav-active');
+      });
+
+      // Show requested view
+      const targetView = document.getElementById('view-' + tabId);
+      if (targetView) targetView.classList.remove('hidden');
+      const targetNav = document.getElementById('nav-' + tabId);
+      if (targetNav) targetNav.classList.add('nav-active');
+
+      // Handle specific sub-filters if provided
+      if (tabId === 'users' && filterValue) {
+        const uSelect = document.getElementById('user-class-filter');
+        if (uSelect) {
+          uSelect.value = filterValue;
+          filterUsersTable(filterValue);
+        }
+      }
+
+      // Close mobile sidebar if open
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobile-overlay');
+      if (sb && !sb.classList.contains('-translate-x-full') && window.innerWidth < 768) {
+        sb.classList.add('-translate-x-full');
+        ov.classList.add('hidden');
+      }
+
+      lucide.createIcons();
+    }
+
+    // KYC Functionality
+    function filterKycTable(val) {
+      const rows = document.querySelectorAll('#kyc-table-body tr');
+      rows.forEach(r => {
+        if (val === 'all' || r.getAttribute('data-status') === val) {
+          r.style.display = '';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+
+    function inspectKycDocument(name, idNumber, docType, nationality, kycId) {
+      activeKycId = kycId;
+      document.getElementById('modal-kyc-name').innerText = name;
+      document.getElementById('modal-kyc-number').innerText = idNumber;
+      document.getElementById('modal-kyc-type').innerText = docType;
+      document.getElementById('modal-kyc-nationality').innerText = nationality;
+      document.getElementById('kyc-modal').classList.remove('hidden');
+    }
+
+    function closeKycModal() {
+      document.getElementById('kyc-modal').classList.add('hidden');
+    }
+
+    function quickApproveKyc(id) {
+      const row = document.getElementById('kyc-row-' + id);
+      if (row) {
+        row.setAttribute('data-status', 'verified');
+        const badge = row.querySelector('.status-badge');
+        badge.className = 'status-badge px-2 py-0.5 rounded bg-green-500/20 text-green-400 border border-green-500/30 text-[10px] font-semibold';
+        badge.innerText = 'Verified';
+        decrementPendingKyc();
+      }
+    }
+
+    function executeModalApprove() {
+      if (activeKycId) {
+        quickApproveKyc(activeKycId);
+        closeKycModal();
+      }
+    }
+
+    function openRejectKycModal(id) {
+      const reason = prompt('Enter rejection reason for this document:', 'Blurry document scan or expired identification.');
+      if (reason) {
+        const row = document.getElementById('kyc-row-' + id);
+        if (row) {
+          row.setAttribute('data-status', 'rejected');
+          const badge = row.querySelector('.status-badge');
+          badge.className = 'status-badge px-2 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/30 text-[10px] font-semibold';
+          badge.innerText = 'Rejected';
+          decrementPendingKyc();
+        }
+      }
+    }
+
+    function executeModalReject() {
+      closeKycModal();
+      if (activeKycId) {
+        openRejectKycModal(activeKycId);
+      }
+    }
+
+    function decrementPendingKyc() {
+      if (pendingKycCount > 0) pendingKycCount--;
+      document.getElementById('badge-kyc-pending').innerText = pendingKycCount + ' Pending';
+      document.getElementById('stat-pending-kyc').innerText = pendingKycCount + ' Verifications';
+    }
+
+    // Leads Functionality
+    function filterLeadsTable(stage) {
+      const rows = document.querySelectorAll('#leads-table-body tr');
+      rows.forEach(r => {
+        if (stage === 'all' || r.getAttribute('data-stage') === stage) {
+          r.style.display = '';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+
+    function openLeadModal(name, company, value, email, req) {
+      alert(`LEAD DETAILS:\n\nContact: ${name}\nOrganization: ${company}\nEstimated Value: ${value}\nEmail: ${email}\nRequirements: ${req}`);
+    }
+
+    // Users Classification Functionality
+    function filterUsersTable(cls) {
+      const rows = document.querySelectorAll('#users-table-body tr');
+      rows.forEach(r => {
+        if (cls === 'all' || r.getAttribute('data-class') === cls) {
+          r.style.display = '';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+
+    // Dynamic Multi-Property Filtering Dataset
+    const ADMIN_PROPERTY_DATA = {
+      all: {
+        title: "Live PMS Reservations Feed (All 4 Properties)",
+        revenue: "BDT 4,850,000",
+        revenueSub: "+18.4% verified ledger",
+        staff: "14 Employees",
+        staffSub: "5 departments across 4 estates",
+        clients: "128 Guests",
+        leads: "9 Active",
+        leadsSub: "BDT 1.48M pipeline",
+        kyc: "3 Verifications",
+        occupancy: "83.3%",
+        occupancySub: "82 of 99 units occupied across portfolio",
+        reservations: [
+          { ref: "ILB-202611-0001", guest: "Rahim Chowdhury", suite: "Villa 101 (Sylhet)", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 135,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0002", guest: "Ambassador Smith", suite: "Villa 301 (Cox's Bazar)", channel: "Channel B", channelClass: "bg-gold-500/10 text-gold-400", amount: "BDT 168,750", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0003", guest: "Mahmudul Hasan", suite: "Penthouse 501 (Dhaka)", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 195,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0004", guest: "Dr. Farhana Yasmin", suite: "Cottage 401 (Gazipur)", channel: "Channel B", channelClass: "bg-gold-500/10 text-gold-400", amount: "BDT 55,500", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0005", guest: "Lord Sterling", suite: "Sunset Suite 302 (Cox's Bazar)", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 96,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" }
+        ]
+      },
+      coxsbazar: {
+        title: "Live PMS Reservations Feed — Cox's Bazar Bayview Resort",
+        revenue: "BDT 1,820,000",
+        revenueSub: "+22.6% oceanfront demand",
+        staff: "5 Employees",
+        staffSub: "Beachfront & Marine Butler team",
+        clients: "42 Guests",
+        leads: "3 Active",
+        leadsSub: "BDT 520k VIP coastal inquiries",
+        kyc: "1 Verification",
+        occupancy: "83.3%",
+        occupancySub: "15 of 18 sunset villas occupied",
+        reservations: [
+          { ref: "ILB-202611-0002", guest: "Ambassador Smith", suite: "Presidential Villa 301", channel: "Channel B", channelClass: "bg-gold-500/10 text-gold-400", amount: "BDT 168,750", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0005", guest: "Lord Sterling", suite: "Sunset Suite 302", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 96,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0008", guest: "Barrister A. Kamal", suite: "Ocean Villa 304", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 165,000", status: "Pending Settlement", statusClass: "bg-amber-500/10 text-amber-400" }
+        ]
+      },
+      sylhet: {
+        title: "Live PMS Reservations Feed — Sylhet Heritage Resort & Spa",
+        revenue: "BDT 1,450,000",
+        revenueSub: "+16.8% tea estate wellness",
+        staff: "4 Employees",
+        staffSub: "Ayurvedic & Estate Concierge",
+        clients: "38 Guests",
+        leads: "2 Active",
+        leadsSub: "BDT 380k tea retreat pipeline",
+        kyc: "1 Verification",
+        occupancy: "87.5%",
+        occupancySub: "21 of 24 teakwood villas occupied",
+        reservations: [
+          { ref: "ILB-202611-0001", guest: "Rahim Chowdhury", suite: "Presidential Villa 101", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 135,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0006", guest: "Nusrat Jahan", suite: "Canopy Suite 201", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 84,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0009", guest: "Imtiaz Habib", suite: "Canopy Suite 204", channel: "Channel B", channelClass: "bg-gold-500/10 text-gold-400", amount: "BDT 56,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" }
+        ]
+      },
+      krishibari: {
+        title: "Live PMS Reservations Feed — Gazipur Krishi Bari & Eco Retreat",
+        revenue: "BDT 620,000",
+        revenueSub: "+14.2% agro eco-tourism",
+        staff: "2 Employees",
+        staffSub: "Eco-guide & Agro-tourist team",
+        clients: "24 Guests",
+        leads: "2 Active",
+        leadsSub: "BDT 190k weekend agro retreat",
+        kyc: "0 Verifications",
+        occupancy: "75.0%",
+        occupancySub: "9 of 12 lake cottages occupied",
+        reservations: [
+          { ref: "ILB-202611-0004", guest: "Dr. Farhana Yasmin", suite: "Lake Cottage 401", channel: "Channel B", channelClass: "bg-gold-500/10 text-gold-400", amount: "BDT 55,500", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0007", guest: "Ziaur Rahman", suite: "Bamboo Lodge 402", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 42,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" }
+        ]
+      },
+      dhaka: {
+        title: "Live PMS Reservations Feed — Dhaka Iconic Landmark Royal Enclave",
+        revenue: "BDT 960,000",
+        revenueSub: "+20.1% diplomatic suites",
+        staff: "3 Employees",
+        staffSub: "Diplomatic protocol & helipad team",
+        clients: "24 Guests",
+        leads: "2 Active",
+        leadsSub: "BDT 390k corporate delegation",
+        kyc: "1 Verification",
+        occupancy: "81.5%",
+        occupancySub: "37 of 45 executive suites occupied",
+        reservations: [
+          { ref: "ILB-202611-0003", guest: "Mahmudul Hasan", suite: "Penthouse Suite 501", channel: "Channel A", channelClass: "bg-blue-500/10 text-blue-400", amount: "BDT 195,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" },
+          { ref: "ILB-202611-0010", guest: "Swedish Trade Mission", suite: "Ambassador Suite 502", channel: "Channel B", channelClass: "bg-gold-500/10 text-gold-400", amount: "BDT 114,000", status: "Confirmed", statusClass: "bg-green-500/10 text-green-400" }
+        ]
+      }
+    };
+
+    function filterPropertyData(propKey) {
+      const data = ADMIN_PROPERTY_DATA[propKey] || ADMIN_PROPERTY_DATA.all;
+      const revEl = document.getElementById('kpi-revenue');
+      const revSub = document.getElementById('kpi-revenue-sub');
+      const staffEl = document.getElementById('kpi-staff');
+      const staffSub = document.getElementById('kpi-staff-sub');
+      const clientsEl = document.getElementById('kpi-clients');
+      const leadsEl = document.getElementById('kpi-leads');
+      const leadsSub = document.getElementById('kpi-leads-sub');
+      const kycEl = document.getElementById('stat-pending-kyc');
+      const occEl = document.getElementById('kpi-occupancy');
+      const occSub = document.getElementById('kpi-occupancy-sub');
+      const titleEl = document.getElementById('pms-feed-title');
+      const tbody = document.getElementById('pms-reservations-tbody');
+
+      if (revEl) revEl.innerText = data.revenue;
+      if (revSub) revSub.innerHTML = `<span>${data.revenueSub}</span> <span class="text-ivory-500">verified ledger &rarr;</span>`;
+      if (staffEl) staffEl.innerText = data.staff;
+      if (staffSub) staffSub.innerHTML = `<span>${data.staffSub}</span> <span class="text-ivory-500">(Click to view)</span>`;
+      if (clientsEl) clientsEl.innerText = data.clients;
+      if (leadsEl) leadsEl.innerText = data.leads;
+      if (leadsSub) leadsSub.innerHTML = `<span>${data.leadsSub} &rarr;</span>`;
+      if (kycEl) kycEl.innerText = data.kyc;
+      if (occEl) occEl.innerText = data.occupancy;
+      if (occSub) occSub.innerHTML = `<span>${data.occupancySub}</span>`;
+      if (titleEl) titleEl.innerText = data.title;
+
+      if (tbody) {
+        tbody.innerHTML = data.reservations.map(r => `
+          <tr>
+            <td class="py-2.5 font-bold text-gold-300 font-mono">${r.ref}</td>
+            <td class="py-2.5 font-medium text-ivory-100">${r.guest}</td>
+            <td class="py-2.5 text-ivory-300">${r.suite}</td>
+            <td class="py-2.5"><span class="px-1.5 py-0.5 rounded ${r.channelClass} text-[9px] font-semibold">${r.channel}</span></td>
+            <td class="py-2.5 text-right font-medium text-ivory-100">${r.amount}</td>
+            <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded ${r.statusClass} text-[10px] font-semibold">${r.status}</span></td>
+          </tr>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    // Channel B Manual Booking Modal
+    function openManualReservationModal(guestName = '', guestEmail = '') {
+      if (guestName) document.getElementById('manual-guest-name').value = guestName;
+      if (guestEmail) document.getElementById('manual-guest-email').value = guestEmail;
+      document.getElementById('manual-modal').classList.remove('hidden');
+    }
+
+    function closeManualModal() {
+      document.getElementById('manual-modal').classList.add('hidden');
+    }
+
+    function submitManualReservation() {
+      const guest = document.getElementById('manual-guest-name').value.trim() || 'Distinguished Guest';
+      const suite = document.getElementById('manual-suite-select').value;
+      const ref = 'ILB-202611-' + Math.floor(1000 + Math.random() * 9000);
+      const inv = 'INV-2026-' + Math.floor(1000 + Math.random() * 9000);
+      alert(`Channel B VIP Reservation Created Successfully!\n\nReference: ${ref}\nGuest: ${guest}\nResidence: ${suite}\nAttribution: Managing Director / Executive Office\nInvoice: ${inv} generated and routed to Finance.`);
+      closeManualModal();
+    }
+
+    
+    // ==========================================
+    // ADMINISTRATIVE AUTHENTICATION GATEWAY
+    // ==========================================
+    // Passwords are not stored in this page. Each entry keeps only a SHA-256 fingerprint of
+    // "username:password". To change a password, see README.md ("Change the admin password").
+    // NOTE: this is a simple lock for a static site. It hides the dashboard from casual visitors,
+    // but it is not server security. Never put real guest or payment data in this page.
+    const AUTH_USERS = {
+      'admin@iconiclandmark.com': { name: 'Managing Director & Board', role: 'Super Admin', dept: 'Executive Office', hash: 'b8954826cd2f759f7874d9714c6f243c3f13b54cec02ed96e2b6a8aa5fe9ea94' },
+      'admin': { name: 'Managing Director & Board', role: 'Super Admin', dept: 'Executive Office', hash: 'd55e23ecfd84d0208779a406357299da23f50d656450398804564156ef0b0a90' },
+      'reservations@iconiclandmark.com': { name: 'Farhana Rahman', role: 'Head of Reservations', dept: 'Sales & Reservations', hash: '02ab7e89df538323f3f1cac8c20fb44181810325cadc0d98211db83aa9c15790' },
+      'finance@iconiclandmark.com': { name: 'Mahmudul Hasan', role: 'Finance Controller', dept: 'Finance & Accounting', hash: '812fea0a302392aecf4ff2b358fdae0555ea285703be8dba015d1968f3f90d63' },
+      'concierge@iconiclandmark.com': { name: 'Tariqul Islam', role: 'Chief Butler & Concierge', dept: 'Front Desk', hash: '0449641be7c3412349ab2cea14c120d766039a682ef18184af8063f420a9fb3b' }
+    };
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const userField = document.getElementById('auth-username').value.trim();
+      const passField = document.getElementById('auth-password').value;
+      const remember = document.getElementById('auth-remember').checked;
+      const errorBox = document.getElementById('auth-error-box');
+
+      const key = userField.toLowerCase();
+      const userRecord = AUTH_USERS[key];
+      let ok = false;
+      if (userRecord && window.crypto && crypto.subtle) {
+        ok = (await sha256Hex(key + ':' + passField)) === userRecord.hash;
+      }
+
+      if (ok) {
+        errorBox.classList.add('hidden');
+        const sessionData = {
+          username: userField,
+          name: userRecord.name,
+          role: userRecord.role,
+          dept: userRecord.dept,
+          loginTime: new Date().toISOString()
+        };
+
+        sessionStorage.setItem('iconic_admin_session', JSON.stringify(sessionData));
+        if (remember) {
+          localStorage.setItem('iconic_admin_session', JSON.stringify(sessionData));
+        }
+
+        document.documentElement.classList.remove('auth-locked');
+        lucide.createIcons();
+      } else {
+        errorBox.classList.remove('hidden');
+        errorBox.classList.remove('shake-anim');
+        void errorBox.offsetWidth; // trigger reflow
+        errorBox.classList.add('shake-anim');
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const pwdInput = document.getElementById('auth-password');
+      const eyeIcon = document.getElementById('pwd-eye-icon');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        eyeIcon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        pwdInput.type = 'password';
+        eyeIcon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('iconic_admin_session');
+      localStorage.removeItem('iconic_admin_session');
+      document.documentElement.classList.add('auth-locked');
+      const pwdInput = document.getElementById('auth-password');
+      if (pwdInput) pwdInput.value = '';
+      lucide.createIcons();
+    }
+
+    // Initialize icons
+    lucide.createIcons();
+  </script>
+  </div>
+</body>
+</html>

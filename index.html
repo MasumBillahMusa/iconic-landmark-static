@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="images/favicon-monogram.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICONIC LANDMARK LTD. | Luxury Hotels, Resorts & Real Estate Developments</title>
+  <meta name="description" content="ICONIC LANDMARK LTD. — Premier luxury hotels, beachfront resorts, eco-sanctuaries, and prime real estate developments across Bangladesh.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/lucide.min.js"></script>
+  <script src="js/site-config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#030E07',
+              900: '#072113',
+              800: '#0D3320',
+              700: '#144B30',
+              600: '#1C6642',
+            },
+            gold: {
+              300: '#E5C378',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A48240',
+            },
+            ivory: {
+              100: '#FFFFFF',
+              200: '#FDFBF7',
+              300: '#FBF9F5',
+              400: '#F4F1EA',
+              500: '#E8E2D8',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #030E07; color: #FBF9F5; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #030E07; }
+    ::-webkit-scrollbar-thumb { background: #C5A059; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-forest-950">
+
+  <!-- TOP BANNER -->
+  <div class="bg-forest-950 border-b border-gold-500/20 py-2 px-4 text-center text-[11px] uppercase tracking-[0.25em] text-gold-400">
+    <span>Private Preview • Direct Reservations Enjoy Complimentary Champagne High-Tea Welcome</span>
+  </div>
+
+  <!-- LUXURY NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-forest-900/95 backdrop-blur-md border-b border-gold-500/20 py-4 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center py-1 group">
+        <img src="images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-widest text-ivory-200">
+        <a href="#destinations" class="hover:text-gold-400 transition-colors">Destinations</a>
+        <a href="#suites" class="hover:text-gold-400 transition-colors">Suites & Villas</a>
+        <a href="#experiences" class="hover:text-gold-400 transition-colors">Experiences</a>
+        <a href="#privileges" class="hover:text-gold-400 transition-colors">Privileges</a>
+        <a href="#heritage" class="hover:text-gold-400 transition-colors">Heritage</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center space-x-4">
+        <a href="admin.html" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-1.5 px-3 py-1.5 border border-gold-400/50 text-[11px] uppercase tracking-widest text-gold-300 hover:bg-gold-500 hover:text-forest-950 transition-all font-medium">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span>Admin PMS Panel</span>
+        </a>
+
+        <button onclick="openPortalModal()" class="flex items-center space-x-1.5 text-xs uppercase tracking-widest text-gold-300 hover:text-gold-200 transition-colors font-medium">
+          <i data-lucide="user" class="w-3.5 h-3.5"></i>
+          <span>Guest Portal</span>
+        </button>
+
+        <button onclick="openBookingModal()" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md">
+          Reserve Stay
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CINEMATIC HERO -->
+  <section class="relative h-[88vh] min-h-[580px] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2100&q=90" alt="Iconic Landmark Estate" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/45 to-forest-950/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-6 pt-12">
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 border border-gold-400/50 bg-forest-950/60 backdrop-blur-sm text-gold-300 text-[10px] uppercase tracking-[0.3em]">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+        <span>The Art of Aristocratic Hospitality</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-ivory-100 tracking-tight leading-[1.1]">
+        Where Timeless Aristocracy Meets Untamed Nature
+      </h1>
+
+      <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-ivory-200 font-light leading-relaxed">
+        ICONIC LANDMARK LTD. presents an extraordinary portfolio of luxury hotels, beachfront resorts, eco-sanctuaries, and prime real estate developments across Bangladesh.
+      </p>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-[0.25em] transition-all shadow-xl">
+          Reserve Your Stay
+        </button>
+        <a href="#destinations" class="w-full sm:w-auto px-8 py-3.5 border border-ivory-200/40 hover:border-gold-400 text-ivory-100 hover:text-gold-300 font-medium text-xs uppercase tracking-[0.25em] transition-all backdrop-blur-sm">
+          Explore Palaces
+        </a>
+      </div>
+    </div>
+
+    <!-- FLOATING BOOKING BAR -->
+    <div id="booking" class="absolute bottom-4 left-4 right-4 z-20 max-w-5xl mx-auto">
+      <div class="bg-forest-900/90 backdrop-blur-md border border-gold-400/40 shadow-2xl p-4 sm:p-5 text-ivory-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div class="space-y-1">
+            <label class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-medium flex items-center space-x-1">
+              <i data-lucide="map-pin" class="w-3 h-3"></i>
+              <span>Destination</span>
+            </label>
+            <select id="bar-property" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none cursor-pointer">
+              <option value="3">Iconic Landmark Bayview Resort & Residences, Cox's Bazar</option>
+              <option value="1">Grand Valley Tea Resort & Wellness Spa, Sylhet</option>
+              <option value="4">Krishibari Eco-Resort & Agro Farm, Gazipur</option>
+              <option value="2">Iconic Landmark Royal Enclave & Suites, Dhaka</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-medium flex items-center space-x-1">
+              <i data-lucide="calendar" class="w-3 h-3"></i>
+              <span>Arrival</span>
+            </label>
+            <input type="date" value="2026-12-10" id="bar-checkin" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none">
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-medium flex items-center space-x-1">
+              <i data-lucide="calendar" class="w-3 h-3"></i>
+              <span>Departure</span>
+            </label>
+            <input type="date" value="2026-12-13" id="bar-checkout" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none">
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-medium flex items-center space-x-1">
+              <i data-lucide="users" class="w-3 h-3"></i>
+              <span>Occupants</span>
+            </label>
+            <select id="bar-guests" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none">
+              <option value="2">2 Adults (1 Villa/Suite)</option>
+              <option value="1">1 Adult (1 Villa/Suite)</option>
+              <option value="4">4 Adults (2 Villas/Suites)</option>
+            </select>
+          </div>
+
+          <div>
+            <button onclick="triggerBarBooking()" class="w-full h-[37px] bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-[0.2em] transition-all flex items-center justify-center space-x-1 shadow-lg">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              <span>Check Rates</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY & HERITAGE -->
+  <section id="heritage" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block">The Heritage Ethos</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ivory-100 leading-tight">
+          A Philosophy of Discreet Elegance and Impeccable Graciousness
+        </h2>
+        <div class="w-16 h-0.5 bg-gold-400"></div>
+        <p class="text-sm text-ivory-300 font-light leading-relaxed">
+          Every Iconic Landmark destination is conceived as an architectural masterpiece. From the misty tea hills of Sreemangal to the grand diplomatic towers of Gulshan, we honor ancestral Bengali hospitality elevated by rigorous international standards.
+        </p>
+        <div class="grid grid-cols-2 gap-6 pt-2 text-xs">
+          <div class="border-l border-gold-400/50 pl-4 space-y-1">
+            <span class="font-serif text-2xl text-gold-300 font-bold">100%</span>
+            <span class="uppercase tracking-widest text-[10px] text-ivory-400 block">Private Sanctuaries</span>
+          </div>
+          <div class="border-l border-gold-400/50 pl-4 space-y-1">
+            <span class="font-serif text-2xl text-gold-300 font-bold">24/7</span>
+            <span class="uppercase tracking-widest text-[10px] text-ivory-400 block">Personal Butler Guild</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="relative h-96 border border-gold-500/20 overflow-hidden shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80" alt="Resort Grounds" class="w-full h-full object-cover">
+        </div>
+        <div class="relative h-96 sm:translate-y-8 border border-gold-500/20 overflow-hidden shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80" alt="Presidential Villa" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS SHOWCASE -->
+  <section id="destinations" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="flex flex-col md:flex-row items-baseline justify-between border-b border-forest-800 pb-6 gap-4">
+      <div>
+        <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block mb-1">Our Destinations & Estates</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ivory-100">Bespoke Resorts & Grand Properties</h2>
+      </div>
+      <!-- Interactive Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="filterDestinations('all')" id="filter-dest-all" class="dest-filter-btn px-3.5 py-1.5 rounded-full bg-gold-500 text-forest-950 font-bold transition">All Estates (4)</button>
+        <button onclick="filterDestinations('coxsbazar')" id="filter-dest-coxsbazar" class="dest-filter-btn px-3.5 py-1.5 rounded-full bg-forest-900 border border-gold-500/30 text-ivory-300 hover:text-gold-300 transition">Cox's Bazar (Beachfront)</button>
+        <button onclick="filterDestinations('sylhet')" id="filter-dest-sylhet" class="dest-filter-btn px-3.5 py-1.5 rounded-full bg-forest-900 border border-gold-500/30 text-ivory-300 hover:text-gold-300 transition">Sylhet (Tea Sanctuary)</button>
+        <button onclick="filterDestinations('ecoresort')" id="filter-dest-ecoresort" class="dest-filter-btn px-3.5 py-1.5 rounded-full bg-forest-900 border border-gold-500/30 text-ivory-300 hover:text-gold-300 transition">Krishi Bari (Eco-Resort)</button>
+        <button onclick="filterDestinations('dhaka')" id="filter-dest-dhaka" class="dest-filter-btn px-3.5 py-1.5 rounded-full bg-forest-900 border border-gold-500/30 text-ivory-300 hover:text-gold-300 transition">Dhaka (Metropolis)</button>
+      </div>
+    </div>
+
+    <!-- 4 Destination Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="destinations-grid">
+
+      <!-- 1. Cox's Bazar Beachfront -->
+      <div data-category="coxsbazar" class="dest-card bg-forest-900 border border-gold-500/20 rounded overflow-hidden group hover:border-gold-400/80 transition-all duration-300 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="relative h-80 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85" alt="Cox's Bazar Beachfront Inani" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/20 to-transparent opacity-80"></div>
+            
+            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+              <span class="bg-forest-950/90 border border-gold-400/50 px-2.5 py-1 text-[10px] uppercase tracking-widest text-gold-300 font-semibold rounded">
+                Direct Sea View
+              </span>
+              <span class="bg-blue-950/90 border border-blue-400/40 px-2.5 py-1 text-[10px] uppercase tracking-widest text-blue-300 font-semibold rounded">
+                Inani Coral Beachfront
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-xs text-ivory-200">
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Marine Drive Coastal Road, Inani, Cox's Bazar</span>
+              </div>
+              <span class="text-[11px] font-mono text-gold-300 bg-forest-950/80 px-2 py-0.5 rounded">Beach: 0m</span>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <h3 class="font-serif text-2xl text-ivory-100 group-hover:text-gold-300 transition-colors">
+              Iconic Landmark Bayview Resort & Residences
+            </h3>
+            <p class="text-xs sm:text-sm text-ivory-400 font-light leading-relaxed">
+              Set along the golden coral sandbar of Inani on the world-renowned Marine Drive. Features private oceanfront villas with sunset infinity plunge pools, uninterrupted Bay of Bengal horizons, and proximity to Himchari National Park.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-ivory-300">
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">18 Sunset Villas</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Horizon Infinity Pool</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Helipad on Site</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">35m to Airport</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0 border-t border-forest-800 flex items-center justify-between mt-4">
+          <div class="flex items-center space-x-3">
+            <button onclick="openLocationModal('coxsbazar')" class="text-xs uppercase tracking-wider text-gold-400 hover:text-gold-300 font-medium inline-flex items-center space-x-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Location & Amenities</span>
+            </button>
+            <span class="text-forest-700">|</span>
+            <a href="property-coxsbazar.html" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-wider text-ivory-300 hover:text-gold-300 font-medium inline-flex items-center space-x-1" title="Open Dedicated Showcase in New Tab">
+              <span>Dedicated Showcase</span>
+              <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <span class="text-xs font-serif font-bold text-gold-300">From BDT 35,000 / nt</span>
+        </div>
+      </div>
+
+      <!-- 2. Sylhet Tea Valley -->
+      <div data-category="sylhet" class="dest-card bg-forest-900 border border-gold-500/20 rounded overflow-hidden group hover:border-gold-400/80 transition-all duration-300 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="relative h-80 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85" alt="Resort Sylhet Tea Estate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/20 to-transparent opacity-80"></div>
+            
+            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+              <span class="bg-forest-950/90 border border-gold-400/50 px-2.5 py-1 text-[10px] uppercase tracking-widest text-gold-300 font-semibold rounded">
+                Tea Estate Sanctuary
+              </span>
+              <span class="bg-emerald-950/90 border border-emerald-400/40 px-2.5 py-1 text-[10px] uppercase tracking-widest text-emerald-300 font-semibold rounded">
+                Rainforest Canopy
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-xs text-ivory-200">
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Sreemangal Tea Valleys, Sylhet, Bangladesh</span>
+              </div>
+              <span class="text-[11px] font-mono text-gold-300 bg-forest-950/80 px-2 py-0.5 rounded">Airport: 25m</span>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <h3 class="font-serif text-2xl text-ivory-100 group-hover:text-gold-300 transition-colors">
+              Iconic Landmark Heritage Resort & Spa, Sylhet
+            </h3>
+            <p class="text-xs sm:text-sm text-ivory-400 font-light leading-relaxed">
+              Nestled amidst lush rolling tea terraces and ancient rainforest canopies. Features private teakwood villas with heated plunge pools, organic dining, and an authentic Ayurvedic wellness pavilion.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-ivory-300">
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">24 Private Villas</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Ayurvedic Pavilion</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Lawachara Access</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Organic Tea Tasting</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0 border-t border-forest-800 flex items-center justify-between mt-4">
+          <div class="flex items-center space-x-3">
+            <button onclick="openLocationModal('sylhet')" class="text-xs uppercase tracking-wider text-gold-400 hover:text-gold-300 font-medium inline-flex items-center space-x-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Location & Amenities</span>
+            </button>
+            <span class="text-forest-700">|</span>
+            <a href="property-sylhet.html" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-wider text-ivory-300 hover:text-gold-300 font-medium inline-flex items-center space-x-1" title="Open Dedicated Showcase in New Tab">
+              <span>Dedicated Showcase</span>
+              <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <span class="text-xs font-serif font-bold text-gold-300">From BDT 28,000 / nt</span>
+        </div>
+      </div>
+
+      <!-- 3. Krishi Bari Eco-Resort -->
+      <div data-category="ecoresort" class="dest-card bg-forest-900 border border-gold-500/20 rounded overflow-hidden group hover:border-gold-400/80 transition-all duration-300 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="relative h-80 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="Krishi Bari Eco Resort" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/20 to-transparent opacity-80"></div>
+            
+            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+              <span class="bg-forest-950/90 border border-gold-400/50 px-2.5 py-1 text-[10px] uppercase tracking-widest text-gold-300 font-semibold rounded">
+                Agro & Eco Sanctuary
+              </span>
+              <span class="bg-green-950/90 border border-green-400/40 px-2.5 py-1 text-[10px] uppercase tracking-widest text-green-300 font-semibold rounded">
+                Freshwater Lake
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-xs text-ivory-200">
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Krishi Bari Agro Valley, Nature Eco-Reserve</span>
+              </div>
+              <span class="text-[11px] font-mono text-gold-300 bg-forest-950/80 px-2 py-0.5 rounded">100% Organic</span>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <h3 class="font-serif text-2xl text-ivory-100 group-hover:text-gold-300 transition-colors">
+              Iconic Landmark Krishi Bari & Eco Retreat
+            </h3>
+            <p class="text-xs sm:text-sm text-ivory-400 font-light leading-relaxed">
+              An authentic sustainable agro-tourism estate combining certified organic horticulture, freshwater lakefront cottages, botanical herbal gardens, and cycling trails through pristine greenery.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-ivory-300">
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Lakefront Cottages</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Farm-to-Table Gastronomy</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Herbal Arboretum</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Bird Sanctuary</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0 border-t border-forest-800 flex items-center justify-between mt-4">
+          <div class="flex items-center space-x-3">
+            <button onclick="openLocationModal('ecoresort')" class="text-xs uppercase tracking-wider text-gold-400 hover:text-gold-300 font-medium inline-flex items-center space-x-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Location & Amenities</span>
+            </button>
+            <span class="text-forest-700">|</span>
+            <a href="property-krishibari.html" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-wider text-ivory-300 hover:text-gold-300 font-medium inline-flex items-center space-x-1" title="Open Dedicated Showcase in New Tab">
+              <span>Dedicated Showcase</span>
+              <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <span class="text-xs font-serif font-bold text-gold-300">From BDT 18,500 / nt</span>
+        </div>
+      </div>
+
+      <!-- 4. Dhaka Metropolis -->
+      <div data-category="dhaka" class="dest-card bg-forest-900 border border-gold-500/20 rounded overflow-hidden group hover:border-gold-400/80 transition-all duration-300 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="relative h-80 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85" alt="Dhaka Grand Hotel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/20 to-transparent opacity-80"></div>
+            
+            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+              <span class="bg-forest-950/90 border border-gold-400/50 px-2.5 py-1 text-[10px] uppercase tracking-widest text-gold-300 font-semibold rounded">
+                Diplomatic Metropolis
+              </span>
+              <span class="bg-purple-950/90 border border-purple-400/40 px-2.5 py-1 text-[10px] uppercase tracking-widest text-purple-300 font-semibold rounded">
+                Gulshan Enclave
+              </span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-xs text-ivory-200">
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Diplomatic Zone, Gulshan-2, Dhaka</span>
+              </div>
+              <span class="text-[11px] font-mono text-gold-300 bg-forest-950/80 px-2 py-0.5 rounded">Rooftop Helipad</span>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <h3 class="font-serif text-2xl text-ivory-100 group-hover:text-gold-300 transition-colors">
+              Iconic Landmark Grand, Dhaka
+            </h3>
+            <p class="text-xs sm:text-sm text-ivory-400 font-light leading-relaxed">
+              Rising above the diplomatic enclave of Gulshan-2. Palatial penthouse suites, skyline infinity lounges, Michelin-inspired private salons, and discreet executive security protocols.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-ivory-300">
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Diplomatic Enclave</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Executive Lounge</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">18m to Airport</span>
+              <span class="px-2 py-0.5 rounded bg-forest-950 border border-forest-800">Lakefront Views</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0 border-t border-forest-800 flex items-center justify-between mt-4">
+          <div class="flex items-center space-x-3">
+            <button onclick="openLocationModal('dhaka')" class="text-xs uppercase tracking-wider text-gold-400 hover:text-gold-300 font-medium inline-flex items-center space-x-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Location & Amenities</span>
+            </button>
+            <span class="text-forest-700">|</span>
+            <a href="property-dhaka.html" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-wider text-ivory-300 hover:text-gold-300 font-medium inline-flex items-center space-x-1" title="Open Dedicated Showcase in New Tab">
+              <span>Dedicated Showcase</span>
+              <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <span class="text-xs font-serif font-bold text-gold-300">From BDT 55,000 / nt</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- SUITES & VILLAS CATALOG -->
+  <section id="suites" class="py-24 bg-forest-900/60 border-y border-gold-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block">Residences</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ivory-100">Signature Suites & Estate Villas</h2>
+        <p class="text-xs sm:text-sm text-ivory-300 font-light">Every residence features teakwood furnishings, Italian marble en-suites, and bespoke butler service.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Residence 1: Cox's Bazar -->
+        <div class="bg-forest-900 border border-gold-500/20 overflow-hidden flex flex-col justify-between hover:border-gold-400/50 transition-all group">
+          <div>
+            <div class="h-56 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Oceanfront Villa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute bottom-3 left-3 bg-forest-950/80 px-2 py-0.5 border border-gold-500/30 text-[10px] uppercase text-gold-300">Cox's Bazar · Inani Beach</div>
+            </div>
+            <div class="p-5 space-y-3">
+              <h4 class="font-serif text-lg text-ivory-100">Presidential Oceanfront Villa</h4>
+              <p class="text-xs text-ivory-400 font-light leading-relaxed">240 m² • Private infinity plunge pool • Direct coral beach access • 24/7 dedicated butler.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex items-center justify-between mt-auto">
+            <div>
+              <span class="text-[9px] uppercase text-ivory-400 block">From</span>
+              <span class="font-serif text-base text-gold-400 font-bold">BDT 55,000</span>
+              <span class="text-[9px] text-ivory-500">/ night</span>
+            </div>
+            <button onclick="openBookingModal(3, 5)" class="px-3.5 py-1.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-wider transition-colors shadow">
+              Select Villa
+            </button>
+          </div>
+        </div>
+
+        <!-- Residence 2: Sylhet -->
+        <div class="bg-forest-900 border border-gold-500/20 overflow-hidden flex flex-col justify-between hover:border-gold-400/50 transition-all group">
+          <div>
+            <div class="h-56 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Presidential Tea Villa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute bottom-3 left-3 bg-forest-950/80 px-2 py-0.5 border border-gold-500/30 text-[10px] uppercase text-gold-300">Sylhet · Tea Sanctuary</div>
+            </div>
+            <div class="p-5 space-y-3">
+              <h4 class="font-serif text-lg text-ivory-100">Presidential Tea Valley Estate Villa</h4>
+              <p class="text-xs text-ivory-400 font-light leading-relaxed">185 m² • Heated cedar plunge pool • Panoramic tea hill vistas • Standalone soaking bath.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex items-center justify-between mt-auto">
+            <div>
+              <span class="text-[9px] uppercase text-ivory-400 block">From</span>
+              <span class="font-serif text-base text-gold-400 font-bold">BDT 45,000</span>
+              <span class="text-[9px] text-ivory-500">/ night</span>
+            </div>
+            <button onclick="openBookingModal(1, 1)" class="px-3.5 py-1.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-wider transition-colors shadow">
+              Select Villa
+            </button>
+          </div>
+        </div>
+
+        <!-- Residence 3: Gazipur -->
+        <div class="bg-forest-900 border border-gold-500/20 overflow-hidden flex flex-col justify-between hover:border-gold-400/50 transition-all group">
+          <div>
+            <div class="h-56 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Lakefront Cottage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute bottom-3 left-3 bg-forest-950/80 px-2 py-0.5 border border-gold-500/30 text-[10px] uppercase text-gold-300">Gazipur · Agro Retreat</div>
+            </div>
+            <div class="p-5 space-y-3">
+              <h4 class="font-serif text-lg text-ivory-100">Lakefront Heritage Cottage</h4>
+              <p class="text-xs text-ivory-400 font-light leading-relaxed">110 m² • Private wooden lake dock • Organic orchard views • Open-air rainfall shower.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex items-center justify-between mt-auto">
+            <div>
+              <span class="text-[9px] uppercase text-ivory-400 block">From</span>
+              <span class="font-serif text-base text-gold-400 font-bold">BDT 18,500</span>
+              <span class="text-[9px] text-ivory-500">/ night</span>
+            </div>
+            <button onclick="openBookingModal(4, 7)" class="px-3.5 py-1.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-wider transition-colors shadow">
+              Select Cottage
+            </button>
+          </div>
+        </div>
+
+        <!-- Residence 4: Dhaka -->
+        <div class="bg-forest-900 border border-gold-500/20 overflow-hidden flex flex-col justify-between hover:border-gold-400/50 transition-all group">
+          <div>
+            <div class="h-56 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Diplomatic Penthouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute bottom-3 left-3 bg-forest-950/80 px-2 py-0.5 border border-gold-500/30 text-[10px] uppercase text-gold-300">Dhaka · Gulshan-2 Enclave</div>
+            </div>
+            <div class="p-5 space-y-3">
+              <h4 class="font-serif text-lg text-ivory-100">Royal Diplomatic Penthouse</h4>
+              <p class="text-xs text-ivory-400 font-light leading-relaxed">290 m² • 360° skyline horizon • Helipad access • Private executive conference salon.</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-forest-800 flex items-center justify-between mt-auto">
+            <div>
+              <span class="text-[9px] uppercase text-ivory-400 block">From</span>
+              <span class="font-serif text-base text-gold-400 font-bold">BDT 65,000</span>
+              <span class="text-[9px] text-ivory-500">/ night</span>
+            </div>
+            <button onclick="openBookingModal(2, 3)" class="px-3.5 py-1.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-wider transition-colors shadow">
+              Select Suite
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED EXPERIENCES -->
+  <section id="experiences" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+      <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block">Curated Pursuits</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-ivory-100">Bespoke Moments Crafted For Connoisseurs</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-forest-900 border border-gold-500/20 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1000&q=80" alt="Tea Tasting" class="h-64 w-full object-cover">
+        <div class="p-6 space-y-3">
+          <span class="text-[10px] uppercase text-gold-400 tracking-widest">Private Gastronomy</span>
+          <h4 class="font-serif text-xl text-ivory-100">Tea Sommelier Masterclass</h4>
+          <p class="text-xs text-ivory-400 font-light">Harvest rare white leaves with our resident botanist followed by a rare tea pairing.</p>
+        </div>
+      </div>
+
+      <div class="bg-forest-900 border border-gold-500/20 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80" alt="Ayurvedic Spa" class="h-64 w-full object-cover">
+        <div class="p-6 space-y-3">
+          <span class="text-[10px] uppercase text-gold-400 tracking-widest">Holistic Wellness</span>
+          <h4 class="font-serif text-xl text-ivory-100">Sacred Forest Ayurvedic Shirodhara</h4>
+          <p class="text-xs text-ivory-400 font-light">An ancient 120-minute sensory restoration in an open-air forest pavilion.</p>
+        </div>
+      </div>
+
+      <div class="bg-forest-900 border border-gold-500/20 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=1000&q=80" alt="Aviation" class="h-64 w-full object-cover">
+        <div class="p-6 space-y-3">
+          <span class="text-[10px] uppercase text-gold-400 tracking-widest">Private Aviation</span>
+          <h4 class="font-serif text-xl text-ivory-100">Helicopter Aerial Transfers</h4>
+          <p class="text-xs text-ivory-400 font-light">Direct helipad connection from Hazrat Shahjalal International Airport to our private resort valley.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL PRIVILEGE RETREAT -->
+  <section id="privileges" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border border-gold-400/40 bg-gradient-to-r from-forest-950 via-forest-900 to-forest-950 p-8 sm:p-12 shadow-2xl">
+      <div class="max-w-2xl space-y-6">
+        <span class="px-3 py-1 bg-gold-500 text-forest-950 text-[10px] uppercase tracking-widest font-semibold inline-block">Exclusive Privilege</span>
+        <h3 class="font-serif text-3xl sm:text-4xl text-ivory-100">The Serenity Sanctuary Escape: 20% Privilege</h3>
+        <p class="text-sm text-ivory-300 font-light leading-relaxed">
+          Experience undisturbed tranquility in our Presidential Villas with 20% off multi-night reservations, including complimentary daily artisanal breakfast and a private tea tasting session.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="px-4 py-2 border border-dashed border-gold-400 bg-forest-950 text-gold-300 text-xs tracking-widest font-mono">
+            PROMO: SERENITY20
+          </span>
+          <button onclick="openBookingModal(1, 1)" class="px-6 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-widest transition-colors">
+            Claim Privilege
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest-950 text-ivory-300 border-t border-gold-500/20 pt-16 pb-12 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <div class="flex items-center justify-center">
+        <img src="images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-12 w-auto object-contain">
+      </div>
+      <p class="text-xs text-ivory-400 font-light max-w-lg mx-auto">
+        A complete multi-property hotel and resort management ecosystem featuring automated online bookings and staff-assisted manual reservations.
+      </p>
+      <div class="text-[11px] text-ivory-500 font-light">
+        © 2026 ICONIC LANDMARK LTD. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE BOOKING MODAL (5-STEP ENGINE) -->
+  <div id="booking-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-forest-900 border border-gold-400/50 w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 text-ivory-100 shadow-2xl relative">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-ivory-400 hover:text-gold-400 text-xl font-bold">&times;</button>
+      
+      <div class="border-b border-forest-800 pb-3">
+        <span class="text-gold-400 text-[10px] uppercase tracking-widest">Live Booking Engine</span>
+        <h3 id="modal-title" class="font-serif text-2xl text-ivory-100">Step 1: Check In & Reservation Details</h3>
+      </div>
+
+      <!-- Step Content Container -->
+      <div id="modal-step-content" class="space-y-4">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE GUEST PORTAL MODAL -->
+  <div id="portal-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-forest-900 border border-gold-400/50 w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 text-ivory-100 shadow-2xl relative">
+      <button onclick="closePortalModal()" class="absolute top-4 right-4 text-ivory-400 hover:text-gold-400 text-xl font-bold">&times;</button>
+      
+      <div class="border-b border-forest-800 pb-3">
+        <span class="text-gold-400 text-[10px] uppercase tracking-widest">Patron Concierge</span>
+        <h3 class="font-serif text-2xl text-ivory-100">Guest Reservation Portal</h3>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div id="portal-booking" class="p-4 bg-forest-950 border border-gold-500/20 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-gold-400 font-serif text-base">Zubair Chowdhury (VIP Patron)</span>
+            <span class="px-2 py-0.5 bg-green-900/60 text-green-300 text-[10px] uppercase">Confirmed Stay</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-ivory-300">
+            <div>Ref: <strong class="text-gold-300">ILB-202611-0001</strong></div>
+            <div>Invoice: <strong class="text-gold-300">INV-2026-0001</strong></div>
+            <div>Arrival: Dec 10, 2026</div>
+            <div>Departure: Dec 13, 2026</div>
+          </div>
+          <div class="pt-2 border-t border-forest-800 flex justify-between items-center">
+            <span>Total Invoiced: BDT 168,750</span>
+            <span class="text-green-400 font-bold">Balance Due: BDT 0 (Paid)</span>
+          </div>
+        </div>
+
+        <div class="p-4 bg-forest-950 border border-gold-500/20 space-y-3 rounded">
+          <div class="flex items-center justify-between">
+            <span class="text-gold-400 font-medium block flex items-center space-x-1.5">
+              <i data-lucide="landmark" class="w-4 h-4 text-gold-400"></i>
+              <span>Bank Transfer Reconciliation</span>
+            </span>
+            <span class="text-[10px] text-ivory-400 bg-forest-900 px-2 py-0.5 rounded border border-forest-700">Manual Wire / EFT / RTGS</span>
+          </div>
+          
+          <p class="text-ivory-400 text-[11px] leading-relaxed">
+            For high-value reservations paid via direct bank deposit or EFT/RTGS wire transfer, enter your bank deposit voucher number or transaction ID for instant verification by the Accounts & Finance Department.
+          </p>
+
+          <!-- Company Bank Account Details Info Pill -->
+          <div class="p-2.5 bg-forest-900/80 border border-forest-800 rounded text-[11px] text-ivory-300 space-y-1 font-mono">
+            <div class="text-gold-300 font-semibold font-sans text-xs">Beneficiary Account Details:</div>
+            <div>Bank: <span class="text-ivory-100">Standard Chartered Bangladesh</span> (Gulshan Branch)</div>
+            <div>A/C Name: <span class="text-ivory-100">Iconic Landmark Ltd.</span> | A/C: <span class="text-gold-400">01-8899221-01</span></div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <label class="text-[10px] uppercase tracking-wider text-ivory-300 block font-semibold">
+              Deposit Transaction ID / Bank Slip Number:
+            </label>
+            <div class="flex gap-2">
+              <input 
+                type="text" 
+                id="portal-bank-slip"
+                value="" 
+                placeholder="e.g. SCB-EFT-998812 or City-RTGS-4421" 
+                class="flex-1 bg-forest-900 border border-gold-500/30 p-2.5 text-xs text-ivory-100 focus:outline-none focus:border-gold-400 font-mono rounded"
+              >
+              <button 
+                type="button"
+                onclick="submitBankSlip()" 
+                class="px-4 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 text-xs font-bold uppercase tracking-wider transition rounded shrink-0 flex items-center space-x-1.5 cursor-pointer"
+              >
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>Submit Slip</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="portal-slip-status" class="hidden p-3 bg-green-950/80 border border-green-500/40 rounded text-xs text-green-300 flex items-start space-x-2 animate-fade-in">
+            <i data-lucide="check-circle" class="w-4 h-4 text-green-400 shrink-0 mt-0.5"></i>
+            <div class="space-y-0.5">
+              <div class="font-bold">Deposit Slip Submitted Successfully</div>
+              <p class="text-[11px] text-green-200/80" id="portal-slip-msg"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const PROPERTY_ACCOMMODATIONS = {
+      3: {
+        id: 3,
+        name: "Iconic Landmark Bayview Resort & Residences",
+        location: "Inani Coral Beach, Marine Drive, Cox's Bazar",
+        rooms: [
+          {
+            id: 5,
+            name: "Presidential Oceanfront Villa",
+            rate: 55000,
+            size: "240 m²",
+            spec: "1 Emperor Bed • Private heated infinity plunge pool • Direct coral beach access • 24/7 dedicated butler"
+          },
+          {
+            id: 6,
+            name: "Beachfront Sunset Suite",
+            rate: 32000,
+            size: "120 m²",
+            spec: "1 Grand King Bed • Private sunset viewing balcony • Outdoor hydrotherapy jacuzzi • Coral reef views"
+          }
+        ]
+      },
+      1: {
+        id: 1,
+        name: "Grand Valley Tea Resort & Wellness Spa",
+        location: "Sreemangal Tea Valleys, Sylhet",
+        rooms: [
+          {
+            id: 1,
+            name: "Presidential Tea Valley Estate Villa",
+            rate: 45000,
+            size: "185 m²",
+            spec: "1 Emperor Bed • Heated plunge pool • Tea garden panorama • Dedicated estate butler"
+          },
+          {
+            id: 2,
+            name: "Royal Rainforest Canopy Suite",
+            rate: 28000,
+            size: "95 m²",
+            spec: "1 Grand King Bed • Vaulted teakwood ceilings • Forest canopy viewing deck • Ayurvedic spa amenities"
+          }
+        ]
+      },
+      4: {
+        id: 4,
+        name: "Krishibari Eco-Resort & Agro Farm",
+        location: "Agro Valley Nature Reserve, Rajendrapur, Gazipur",
+        rooms: [
+          {
+            id: 7,
+            name: "Lakefront Heritage Cottage",
+            rate: 18500,
+            size: "110 m²",
+            spec: "1 Grand King Bed • Private wooden lake dock • Organic farm vistas • Open-air rainfall shower"
+          },
+          {
+            id: 8,
+            name: "Artisanal Bamboo Eco-Lodge",
+            rate: 14000,
+            size: "75 m²",
+            spec: "1 Queen Bed • Handcrafted indigenous bamboo architecture • Veranda lounge • Farm-to-table breakfast"
+          }
+        ]
+      },
+      2: {
+        id: 2,
+        name: "Iconic Landmark Royal Enclave & Suites",
+        location: "Diplomatic Zone, Gulshan-2, Dhaka",
+        rooms: [
+          {
+            id: 3,
+            name: "Royal Diplomatic Penthouse Suite",
+            rate: 65000,
+            size: "290 m²",
+            spec: "1 Super King Bed • 360° skyline panorama • Rooftop helipad access • Conference salon & bar"
+          },
+          {
+            id: 4,
+            name: "Ambassador Executive Suite",
+            rate: 38000,
+            size: "130 m²",
+            spec: "1 King Bed • Executive club lounge access • Italian marble bath • Diplomatic soundproof security"
+          }
+        ]
+      }
+    };
+
+    let bookingState = {
+      step: 1,
+      propertyId: 3,
+      roomTypeId: 5,
+      checkIn: isoDate(7),
+      checkOut: isoDate(10),
+      ratePlan: 'standard',
+      guests: 2,
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      requests: '',
+      payMethod: 'Bank transfer'
+    };
+
+    function isoDate(daysAhead) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    const esc = (v) => IconicContact.escape(v);
+    const BOOKING_STORE_KEY = 'iconic_booking_requests';
+    function loadBookingRequests() {
+      try { return JSON.parse(localStorage.getItem(BOOKING_STORE_KEY)) || []; } catch (e) { return []; }
+    }
+    function bookingMessage(b) {
+      return [
+        'NEW BOOKING REQUEST - Iconic Landmark',
+        'Reference: ' + b.ref,
+        'Property: ' + b.property,
+        'Room: ' + b.room,
+        'Dates: ' + b.checkIn + ' to ' + b.checkOut + ' (' + b.nights + ' nights)',
+        'Guests: ' + b.guests,
+        'Name: ' + b.name,
+        'Email: ' + (b.email || '-'),
+        'Phone: ' + (b.phone || '-'),
+        'Preferred payment: ' + b.payMethod,
+        'Estimated total: BDT ' + Number(b.total).toLocaleString(),
+        'Special requests: ' + (b.requests || '-')
+      ].join('\n');
+    }
+
+    function triggerBarBooking() {
+      const prop = parseInt(document.getElementById('bar-property').value, 10) || 3;
+      const cin = document.getElementById('bar-checkin').value;
+      const cout = document.getElementById('bar-checkout').value;
+      const guests = parseInt(document.getElementById('bar-guests').value, 10) || 2;
+      bookingState.propertyId = prop;
+      if (cin) bookingState.checkIn = cin;
+      if (cout) bookingState.checkOut = cout;
+      bookingState.guests = guests;
+      const defaultRoom = PROPERTY_ACCOMMODATIONS[prop]?.rooms[0]?.id;
+      openBookingModal(prop, defaultRoom);
+    }
+
+    function openBookingModal(propId = 3, roomId = null) {
+      bookingState.propertyId = parseInt(propId, 10) || 3;
+      const propData = PROPERTY_ACCOMMODATIONS[bookingState.propertyId] || PROPERTY_ACCOMMODATIONS[3];
+      if (roomId) {
+        bookingState.roomTypeId = parseInt(roomId, 10);
+      } else {
+        bookingState.roomTypeId = propData.rooms[0].id;
+      }
+      bookingState.step = 1;
+      renderModalStep();
+      document.getElementById('booking-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    function onModalPropertyChange(val) {
+      bookingState.propertyId = parseInt(val, 10);
+      const propData = PROPERTY_ACCOMMODATIONS[bookingState.propertyId];
+      if (propData && propData.rooms.length > 0) {
+        bookingState.roomTypeId = propData.rooms[0].id;
+      }
+    }
+
+    function calculateNights() {
+      const d1 = new Date(bookingState.checkIn);
+      const d2 = new Date(bookingState.checkOut);
+      const diffTime = d2.getTime() - d1.getTime();
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return (diffDays > 0) ? diffDays : 3;
+    }
+
+    function submitBankSlip() {
+      const val = document.getElementById('portal-bank-slip').value.trim();
+      const statusBox = document.getElementById('portal-slip-status');
+      const msgBox = document.getElementById('portal-slip-msg');
+      if (!val) {
+        alert('Please enter your Bank Deposit Voucher / Transaction Reference ID.');
+        return;
+      }
+      const last = loadBookingRequests()[0];
+      const text = 'BANK DEPOSIT SLIP - Iconic Landmark\nSlip / Transaction ID: ' + val +
+        (last ? '\nBooking reference: ' + last.ref + '\nGuest: ' + last.name : '');
+      window.open(IconicContact.whatsappLink(text), '_blank');
+      msgBox.innerHTML = 'Slip <strong>' + esc(val) + '</strong> has been prepared in WhatsApp. Please press Send there. Our accounts team will check it and confirm your booking. ' +
+        'You can also <a class="underline" href="' + esc(IconicContact.emailLink('Bank deposit slip ' + val, text)) + '">send it by email</a>.';
+      statusBox.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openPortalModal() {
+      renderPortalBooking();
+      document.getElementById('portal-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function renderPortalBooking() {
+      const box = document.getElementById('portal-booking');
+      if (!box) return;
+      const b = loadBookingRequests()[0];
+      if (!b) {
+        box.innerHTML = '<div class="text-gold-400 font-serif text-base">No booking request yet</div>' +
+          '<p class="text-ivory-400">When you send a booking request from this device, its details appear here. ' +
+          '<button type="button" onclick="closePortalModal(); openBookingModal();" class="underline text-gold-300">Start a booking</button></p>';
+        return;
+      }
+      box.innerHTML = `
+          <div class="flex justify-between items-center">
+            <span class="text-gold-400 font-serif text-base">${esc(b.name)}</span>
+            <span class="px-2 py-0.5 bg-gold-500/20 text-gold-300 text-[10px] uppercase">Request sent · awaiting confirmation</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-ivory-300">
+            <div>Ref: <strong class="text-gold-300">${esc(b.ref)}</strong></div>
+            <div>${esc(b.room)}</div>
+            <div>Arrival: ${esc(b.checkIn)}</div>
+            <div>Departure: ${esc(b.checkOut)}</div>
+          </div>
+          <div class="pt-2 border-t border-forest-800 flex justify-between items-center">
+            <span>Estimated total: BDT ${Number(b.total).toLocaleString()}</span>
+            <a href="${esc(IconicContact.whatsappLink(bookingMessage(b)))}" target="_blank" rel="noopener" class="text-gold-300 underline">Send again on WhatsApp</a>
+          </div>`;
+    }
+
+    function closePortalModal() {
+      document.getElementById('portal-modal').classList.add('hidden');
+    }
+
+    function renderModalStep() {
+      const container = document.getElementById('modal-step-content');
+      const title = document.getElementById('modal-title');
+      const propData = PROPERTY_ACCOMMODATIONS[bookingState.propertyId] || PROPERTY_ACCOMMODATIONS[3];
+      const selectedRoom = propData.rooms.find(r => r.id === bookingState.roomTypeId) || propData.rooms[0];
+      const nights = calculateNights();
+
+      if (bookingState.step === 1) {
+        title.innerText = 'Step 1: Stay Dates & Occupants';
+        container.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div>
+              <label class="text-gold-400 uppercase tracking-wider block mb-1">Destination Estate</label>
+              <select id="m-prop" onchange="onModalPropertyChange(this.value)" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+                <option value="3" ${bookingState.propertyId === 3 ? 'selected' : ''}>Iconic Landmark Bayview Resort & Residences, Cox's Bazar</option>
+                <option value="1" ${bookingState.propertyId === 1 ? 'selected' : ''}>Grand Valley Tea Resort & Wellness Spa, Sylhet</option>
+                <option value="4" ${bookingState.propertyId === 4 ? 'selected' : ''}>Krishibari Eco-Resort & Agro Farm, Gazipur</option>
+                <option value="2" ${bookingState.propertyId === 2 ? 'selected' : ''}>Iconic Landmark Royal Enclave & Suites, Dhaka</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="text-gold-400 uppercase tracking-wider block mb-1">Arrival Date</label>
+                <input type="date" value="${bookingState.checkIn}" id="m-checkin" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+              </div>
+              <div>
+                <label class="text-gold-400 uppercase tracking-wider block mb-1">Departure Date</label>
+                <input type="date" value="${bookingState.checkOut}" id="m-checkout" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <label class="text-gold-400 uppercase tracking-wider block mb-1">Occupancy</label>
+              <select id="m-guests" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+                <option value="1" ${bookingState.guests === 1 ? 'selected' : ''}>1 Adult (Single Occupancy)</option>
+                <option value="2" ${bookingState.guests === 2 ? 'selected' : ''}>2 Adults (Double / Couple)</option>
+                <option value="4" ${bookingState.guests === 4 ? 'selected' : ''}>4 Adults (Family / Group)</option>
+              </select>
+            </div>
+            <button onclick="saveStep1AndContinue()" class="w-full py-3 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold uppercase tracking-widest mt-4 shadow-lg transition">
+              Select Accommodation &rarr;
+            </button>
+          </div>
+        `;
+      } else if (bookingState.step === 2) {
+        title.innerText = 'Step 2: Residence & Rate Plan';
+        let roomsHtml = propData.rooms.map(room => {
+          const isSelected = room.id === bookingState.roomTypeId;
+          return `
+            <div onclick="selectRoom(${room.id})" class="p-3.5 border ${isSelected ? 'border-gold-400 bg-forest-950 ring-1 ring-gold-400/50' : 'border-forest-800 bg-forest-950/60 hover:border-gold-500/40'} cursor-pointer transition space-y-1 rounded">
+              <div class="flex justify-between items-center text-sm font-serif">
+                <div class="flex items-center space-x-2">
+                  <span class="w-3.5 h-3.5 rounded-full border border-gold-400 flex items-center justify-center ${isSelected ? 'bg-gold-500' : ''}"></span>
+                  <span class="font-bold text-ivory-100">${room.name}</span>
+                </div>
+                <span class="text-gold-400 font-bold">BDT ${room.rate.toLocaleString()} <span class="text-[10px] text-ivory-500 font-sans font-normal">/ nt</span></span>
+              </div>
+              <p class="text-ivory-400 text-[11px] pl-5">${room.spec}</p>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="text-[11px] text-gold-400/90 bg-forest-950/80 p-2 rounded border border-gold-500/20">
+              <span class="font-bold">Estate:</span> ${propData.name} (${propData.location})
+            </div>
+            <div class="space-y-2">
+              <span class="text-gold-400 uppercase tracking-wider block">Available Residences</span>
+              ${roomsHtml}
+            </div>
+            <div class="space-y-2 pt-2 border-t border-forest-800">
+              <span class="text-gold-400 uppercase tracking-wider block">Curated Rate Plan</span>
+              <label class="flex items-center space-x-2.5 p-2.5 border ${bookingState.ratePlan === 'standard' ? 'border-gold-400 bg-forest-950' : 'border-forest-800 bg-forest-950/40'} cursor-pointer rounded">
+                <input type="radio" name="plan" ${bookingState.ratePlan === 'standard' ? 'checked' : ''} onchange="bookingState.ratePlan = 'standard'; renderModalStep();" class="accent-gold-500">
+                <div>
+                  <div class="font-medium text-ivory-100">Best Flexible Rate (Room Only, Free Cancellation)</div>
+                  <div class="text-[10px] text-ivory-400">Cancel up to 72 hours prior to arrival with zero penalty</div>
+                </div>
+              </label>
+              <label class="flex items-center space-x-2.5 p-2.5 border ${bookingState.ratePlan === 'breakfast' ? 'border-gold-400 bg-forest-950' : 'border-forest-800 bg-forest-950/40'} cursor-pointer rounded">
+                <input type="radio" name="plan" ${bookingState.ratePlan === 'breakfast' ? 'checked' : ''} onchange="bookingState.ratePlan = 'breakfast'; renderModalStep();" class="accent-gold-500">
+                <div>
+                  <div class="font-medium text-ivory-100">Bed & Artisanal Breakfast (+12%)</div>
+                  <div class="text-[10px] text-ivory-400">Daily organic farm-to-table breakfast served in-residence or pavilion</div>
+                </div>
+              </label>
+            </div>
+            <div class="flex justify-between pt-4">
+              <button onclick="bookingState.step = 1; renderModalStep();" class="px-4 py-2 border border-forest-700 text-ivory-300 rounded hover:border-gold-500">Back</button>
+              <button onclick="bookingState.step = 3; renderModalStep();" class="px-6 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold uppercase rounded shadow">Guest Details &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 3) {
+        title.innerText = 'Step 3: Primary Guest Information';
+        container.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div id="m-error" class="hidden p-2 border border-red-500/50 bg-red-950/60 text-red-200 rounded"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-ivory-400 mb-1">First Name *</label>
+                <input type="text" id="m-fn" value="${esc(bookingState.firstName)}" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-ivory-400 mb-1">Last Name</label>
+                <input type="text" id="m-ln" value="${esc(bookingState.lastName)}" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <label class="block text-ivory-400 mb-1">Email Address *</label>
+              <input type="email" id="m-email" value="${esc(bookingState.email)}" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-ivory-400 mb-1">Mobile Phone *</label>
+              <input type="tel" id="m-phone" value="${esc(bookingState.phone)}" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-ivory-400 mb-1">Special Requests or Dietary Requirements</label>
+              <textarea id="m-requests" rows="2" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">${esc(bookingState.requests)}</textarea>
+            </div>
+            <div class="flex justify-between pt-4">
+              <button onclick="bookingState.step = 2; renderModalStep();" class="px-4 py-2 border border-forest-700 text-ivory-300 rounded hover:border-gold-500">Back</button>
+              <button onclick="saveStep3AndContinue()" class="px-6 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold uppercase rounded shadow">Select Payment &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 4) {
+        title.innerText = 'Step 4: Payment Preference & Summary';
+        const planMultiplier = (bookingState.ratePlan === 'breakfast') ? 1.12 : 1.0;
+        const nightlyRate = Math.round(selectedRoom.rate * planMultiplier);
+        const subtotal = nightlyRate * nights;
+        const discount = Math.round(subtotal * 0.20); // SERENITY20 -20%
+        const taxable = subtotal - discount;
+        const taxes = Math.round(taxable * 0.25); // 15% VAT + 10% Service
+        const grandTotal = taxable + taxes;
+        bookingState.total = grandTotal;
+
+        container.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="p-3 bg-forest-950 border border-gold-500/30 rounded text-ivory-300 space-y-1.5">
+              <div class="font-bold text-ivory-100 font-serif text-sm">${selectedRoom.name}</div>
+              <div class="text-[11px] text-gold-400">${propData.name}</div>
+              <div class="text-[11px] text-ivory-400">${bookingState.checkIn} to ${bookingState.checkOut} (${nights} Nights · ${bookingState.guests} Guests)</div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="flex items-center space-x-3 p-3 border border-gold-400 bg-forest-950 cursor-pointer rounded">
+                <input type="radio" name="pay" value="Card / online payment (SSLCommerz link sent by our team)" class="accent-gold-500">
+                <div>
+                  <div class="font-serif text-sm font-semibold text-ivory-100">SSLCommerz Payment Gateway</div>
+                  <div class="text-[11px] text-ivory-400">Visa, Mastercard, Amex, Internet Banking. Our team sends you a secure payment link.</div>
+                </div>
+              </label>
+              <label class="flex items-center space-x-3 p-3 border border-forest-700 bg-forest-950/60 cursor-pointer rounded">
+                <input type="radio" name="pay" value="bKash" class="accent-gold-500">
+                <div>
+                  <div class="font-serif text-sm font-semibold text-ivory-100">bKash Direct Merchant Pay</div>
+                  <div class="text-[11px] text-ivory-400">Our team sends you the bKash payment details after confirming availability</div>
+                </div>
+              </label>
+              <label class="flex items-center space-x-3 p-3 border border-forest-700 bg-forest-950/60 cursor-pointer rounded">
+                <input type="radio" name="pay" value="Bank transfer" checked class="accent-gold-500">
+                <div>
+                  <div class="font-serif text-sm font-semibold text-ivory-100">Corporate Bank Wire (Standard Chartered)</div>
+                  <div class="text-[11px] text-ivory-400">Manual upload of deposit slip in guest portal</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="p-3 bg-forest-950 border border-gold-500/20 text-ivory-300 space-y-1 rounded">
+              <div class="flex justify-between">
+                <span>Subtotal (${nights} Nights @ BDT ${nightlyRate.toLocaleString()}):</span>
+                <span>BDT ${subtotal.toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between text-gold-400">
+                <span>Privilege (SERENITY20 -20%):</span>
+                <span>-BDT ${discount.toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between text-ivory-400">
+                <span>VAT 15% + Service Charge 10%:</span>
+                <span>BDT ${taxes.toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between font-serif text-base text-gold-400 pt-2 border-t border-forest-800 font-bold">
+                <span>Grand Total:</span>
+                <span>BDT ${grandTotal.toLocaleString()}</span>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-ivory-400">No payment is taken on this website. Our reservations team confirms availability first, then sends payment instructions.</p>
+            <div class="flex justify-between pt-2">
+              <button onclick="bookingState.step = 3; renderModalStep();" class="px-4 py-2 border border-forest-700 text-ivory-300 rounded hover:border-gold-500">Back</button>
+              <button onclick="saveStep4AndContinue()" class="px-6 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold uppercase rounded shadow">Prepare Booking Request &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (bookingState.step === 5) {
+        title.innerText = 'Step 5: Send Your Booking Request';
+        const b = bookingState.request;
+        const waLink = IconicContact.whatsappLink(bookingMessage(b));
+        const mailLink = IconicContact.emailLink('Booking request ' + b.ref + ' - ' + b.property, bookingMessage(b));
+        container.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="p-6 bg-forest-950 border border-gold-400 text-center space-y-3 rounded">
+              <div class="w-12 h-12 rounded-full border border-gold-400 flex items-center justify-center mx-auto text-gold-400 font-bold text-xl">✓</div>
+              <h4 class="font-serif text-2xl text-ivory-100">Your Request Is Ready</h4>
+              <div class="text-xs text-gold-300 font-mono">Reference: ${esc(b.ref)}</div>
+              <div class="p-3 bg-forest-900 border border-forest-800 text-left text-xs space-y-1 rounded max-w-md mx-auto">
+                <div class="text-ivory-100 font-bold font-serif">${esc(b.room)}</div>
+                <div class="text-gold-400 text-[11px]">${esc(b.property)}</div>
+                <div class="text-ivory-400 text-[11px]">${esc(b.checkIn)} to ${esc(b.checkOut)} (${b.nights} Nights · ${b.guests} Guests)</div>
+                <div class="text-ivory-300 text-[11px] pt-1 border-t border-forest-800 flex justify-between font-bold">
+                  <span>Estimated Total:</span>
+                  <span class="text-gold-300">BDT ${Number(b.total).toLocaleString()}</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-ivory-300">Thank you, ${esc(b.name)}. Please send this request to our reservations team using WhatsApp or email. Your stay is confirmed only when our team replies.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <a href="${esc(waLink)}" target="_blank" rel="noopener" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold uppercase rounded shadow">Send on WhatsApp</a>
+              <a href="${esc(mailLink)}" class="px-5 py-2.5 border border-gold-400 text-gold-300 uppercase rounded hover:bg-gold-500/10">Send by Email</a>
+              <button onclick="window.print()" class="px-5 py-2.5 border border-forest-700 text-ivory-300 uppercase rounded hover:border-gold-500">Print</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function selectRoom(id) {
+      bookingState.roomTypeId = id;
+      renderModalStep();
+    }
+
+    function saveStep1AndContinue() {
+      const propEl = document.getElementById('m-prop');
+      const cinEl = document.getElementById('m-checkin');
+      const coutEl = document.getElementById('m-checkout');
+      const guestsEl = document.getElementById('m-guests');
+      if (propEl) bookingState.propertyId = parseInt(propEl.value, 10);
+      if (cinEl) bookingState.checkIn = cinEl.value;
+      if (coutEl) bookingState.checkOut = coutEl.value;
+      if (guestsEl) bookingState.guests = parseInt(guestsEl.value, 10);
+      if (!bookingState.checkIn || !bookingState.checkOut || bookingState.checkOut <= bookingState.checkIn) {
+        alert('Please choose a departure date after the arrival date.');
+        return;
+      }
+      if (bookingState.checkIn < isoDate(0)) {
+        alert('Please choose an arrival date from today onward.');
+        return;
+      }
+      bookingState.step = 2;
+      renderModalStep();
+    }
+
+    function saveStep4AndContinue() {
+      const pay = document.querySelector('input[name="pay"]:checked');
+      if (pay) bookingState.payMethod = pay.value;
+      const propData = PROPERTY_ACCOMMODATIONS[bookingState.propertyId] || PROPERTY_ACCOMMODATIONS[3];
+      const room = propData.rooms.find(r => r.id === bookingState.roomTypeId) || propData.rooms[0];
+      const d = new Date();
+      const request = {
+        ref: 'ILB-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + '-' + Math.floor(1000 + Math.random() * 9000),
+        property: propData.name,
+        room: room.name,
+        checkIn: bookingState.checkIn,
+        checkOut: bookingState.checkOut,
+        nights: calculateNights(),
+        guests: bookingState.guests,
+        name: (bookingState.firstName + ' ' + bookingState.lastName).trim(),
+        email: bookingState.email.trim(),
+        phone: bookingState.phone.trim(),
+        requests: bookingState.requests.trim(),
+        payMethod: bookingState.payMethod,
+        total: bookingState.total,
+        createdAt: d.toISOString()
+      };
+      bookingState.request = request;
+      try {
+        const list = loadBookingRequests();
+        list.unshift(request);
+        localStorage.setItem(BOOKING_STORE_KEY, JSON.stringify(list.slice(0, 10)));
+      } catch (e) { /* storage unavailable: the request can still be sent */ }
+      bookingState.step = 5;
+      renderModalStep();
+    }
+
+    function saveStep3AndContinue() {
+      const fn = document.getElementById('m-fn');
+      const ln = document.getElementById('m-ln');
+      const em = document.getElementById('m-email');
+      const ph = document.getElementById('m-phone');
+      const req = document.getElementById('m-requests');
+      if (fn) bookingState.firstName = fn.value;
+      if (ln) bookingState.lastName = ln.value;
+      if (em) bookingState.email = em.value;
+      if (ph) bookingState.phone = ph.value;
+      if (req) bookingState.requests = req.value;
+      const err = document.getElementById('m-error');
+      let problem = '';
+      if (!bookingState.firstName.trim()) problem = 'Please enter your first name.';
+      else if (!bookingState.phone.trim()) problem = 'Please enter your mobile phone number.';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bookingState.email.trim())) problem = 'Please enter a valid email address.';
+      if (problem) {
+        if (err) { err.textContent = problem; err.classList.remove('hidden'); }
+        return;
+      }
+      bookingState.step = 4;
+      renderModalStep();
+    }
+  </script>
+
+  <!-- MODAL: LOCATION & SURROUNDING AMENITIES -->
+  <div id="location-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-forest-900 border border-gold-500/40 rounded-lg max-w-3xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-forest-800 pb-3">
+        <div>
+          <span id="loc-modal-tag" class="text-[10px] uppercase tracking-widest text-gold-400 font-bold block"></span>
+          <h3 id="loc-modal-title" class="font-serif text-2xl font-bold text-ivory-100"></h3>
+          <p id="loc-modal-coords" class="text-[11px] font-mono text-gold-400/80 mt-0.5"></p>
+        </div>
+        <button onclick="closeLocationModal()" class="text-ivory-400 hover:text-gold-400 p-1">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- High-res Image Preview -->
+      <div class="relative h-64 rounded overflow-hidden border border-forest-800">
+        <img id="loc-modal-img" src="" alt="Property View" class="w-full h-full object-cover">
+        <div class="absolute bottom-3 left-3 bg-forest-950/80 px-3 py-1 rounded text-xs text-gold-300 font-medium">
+          <span id="loc-modal-img-caption"></span>
+        </div>
+      </div>
+
+      <!-- Description & Setting -->
+      <div class="space-y-2 text-xs">
+        <h4 class="font-serif text-base text-gold-300 font-bold">Natural Landscape & Setting</h4>
+        <p id="loc-modal-desc" class="text-ivory-300 font-light leading-relaxed"></p>
+      </div>
+
+      <!-- Surrounding Amenities Grid -->
+      <div class="space-y-3 pt-2">
+        <h4 class="font-serif text-base text-gold-300 font-bold">Verified Nearby Attractions & Facilities</h4>
+        <div id="loc-modal-amenities" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Transit & Accessibility -->
+      <div class="p-3 bg-forest-950 border border-forest-800 rounded flex justify-between items-center text-xs">
+        <div>
+          <span class="text-ivory-400 text-[10px] uppercase block">Airport & Highway Accessibility:</span>
+          <span id="loc-modal-transit" class="font-bold text-ivory-100"></span>
+        </div>
+        <div id="loc-modal-cta" class="flex space-x-3">
+          <!-- Direct Button -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const locationData = {
+      coxsbazar: {
+        tag: "Inani Coral Beachfront · Bay of Bengal",
+        title: "Iconic Landmark Bayview Resort & Residences",
+        coords: "GPS: 21.2847° N, 92.0319° E | Marine Drive Coastal Highway",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
+        imgCaption: "Direct Westward Sunset over Inani Coral Beach",
+        desc: "Positioned on the scenic Marine Drive along Inani Coral Beach. Enjoy direct beachfront access to the Bay of Bengal, ocean-facing private villas with sunset infinity plunge pools, and uninterrupted horizons over the pristine coral reefs.",
+        amenities: [
+          { name: "Inani Coral Beach & Rocks", dist: "0 Meters", desc: "Direct private beach access to fossilized coral reef stones and tranquil waters." },
+          { name: "Himchari National Park & Waterfall", dist: "12 km (15 mins)", desc: "Evergreen hill jungle canopy and natural freshwater falls." },
+          { name: "Darianagar Caves & Ecopark", dist: "18 km (20 mins)", desc: "Natural sandstone ravines and coastal hiking trails." },
+          { name: "Cox's Bazar International Airport", dist: "28 km (35 mins)", desc: "Direct coastal drive via Marine Drive with limousine escort." }
+        ],
+        transit: "35 mins via Marine Drive to CXB Airport | Helicopter Landing on site",
+        dedicatedUrl: "property-coxsbazar.html"
+      },
+      sylhet: {
+        tag: "Sreemangal Tea Terraces · Rainforest",
+        title: "Iconic Landmark Heritage Resort & Spa, Sylhet",
+        coords: "GPS: 24.3065° N, 91.7296° E | Sreemangal Valleys",
+        img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85",
+        imgCaption: "Misty Rolling Tea Valleys & Teakwood Villas",
+        desc: "Surrounded by centuries-old tea gardens in Sreemangal. Features private teakwood villas with heated plunge pools, organic farm dining, and an authentic Ayurvedic wellness pavilion.",
+        amenities: [
+          { name: "Lawachara National Rain Forest", dist: "8 km (12 mins)", desc: "Protected primary tropical rainforest and Hoolock gibbon habitat." },
+          { name: "Madhabpur Lake & Lotus Marsh", dist: "16 km (20 mins)", desc: "Picturesque freshwater lake surrounded by rolling tea gardens." },
+          { name: "Ratargul Freshwater Swamp Forest", dist: "45 km", desc: "Unique submerged evergreen forest explored via wooden country boats." },
+          { name: "Osmani International Airport (ZYL)", dist: "25 km (35 mins)", desc: "Quick VIP transit through scenic highway." }
+        ],
+        transit: "35 mins to Osmani International Airport | Private helipad on grounds",
+        dedicatedUrl: "property-sylhet.html"
+      },
+      ecoresort: {
+        tag: "Agro-Tourism & Lake Sanctuary",
+        title: "Iconic Landmark Krishi Bari & Eco Retreat",
+        coords: "GPS: 24.0854° N, 90.4372° E | Rajendrapur Basin",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+        imgCaption: "Freshwater Lakefront & Organic Horticulture",
+        desc: "A carbon-neutral agro-tourism sanctuary dedicated to sustainable organic living. Features freshwater lake cottages, heritage botanical herbal gardens, fruit orchards, and guided birdwatching.",
+        amenities: [
+          { name: "Freshwater Eco-Lake", dist: "0 Meters", desc: "Private lakefront kayaking, catch-and-release fishing, and lotus decks." },
+          { name: "Certified Organic Agro-Farm", dist: "On-site", desc: "Heritage paddy, vegetable gardens, and zero-chemical dairy." },
+          { name: "Botanical Herbal Arboretum", dist: "On-site", desc: "Over 120 indigenous medicinal herbs with naturopathic consultations." },
+          { name: "Bhawal National Sal Forest", dist: "6 km (10 mins)", desc: "Historic deciduous sal tree national park and nature trails." }
+        ],
+        transit: "45 mins via Expressway to DAC Airport | Private Helipad on grounds",
+        dedicatedUrl: "property-krishibari.html"
+      },
+      dhaka: {
+        tag: "Gulshan-2 Diplomatic Enclave",
+        title: "Iconic Landmark Grand, Dhaka",
+        coords: "GPS: 23.7925° N, 90.4144° E | Diplomatic Zone",
+        img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85",
+        imgCaption: "Penthouse Skyline & Executive Diplomatic Club",
+        desc: "Urban palatial grandeur situated in Gulshan-2 diplomatic enclave. Features penthouse residences, rooftop infinity pools overlooking the city, Michelin-grade gastronomy, and embassy security protocols.",
+        amenities: [
+          { name: "Gulshan Lake Park", dist: "300 Meters", desc: "Lakeside jogging tracks, manicured lawns, and quiet water promenades." },
+          { name: "Embassies & High Commissions", dist: "Adjacent", desc: "Highest diplomatic security zone in the capital." },
+          { name: "Hazrat Shahjalal International Airport", dist: "9 km (18 mins)", desc: "Direct VIP airport express transit." },
+          { name: "Rooftop Private Helipad", dist: "On-site", desc: "Direct skyline helicopter transfers across the country." }
+        ],
+        transit: "18 mins to DAC Airport | Rooftop Executive Helipad",
+        dedicatedUrl: "property-dhaka.html"
+      }
+    };
+
+    function filterDestinations(category) {
+      const cards = document.querySelectorAll('.dest-card');
+      const buttons = document.querySelectorAll('.dest-filter-btn');
+
+      // Update button styling
+      buttons.forEach(btn => {
+        btn.className = "dest-filter-btn px-3.5 py-1.5 rounded-full bg-forest-900 border border-gold-500/30 text-ivory-300 hover:text-gold-300 transition";
+      });
+      const activeBtn = document.getElementById('filter-dest-' + category);
+      if (activeBtn) {
+        activeBtn.className = "dest-filter-btn px-3.5 py-1.5 rounded-full bg-gold-500 text-forest-950 font-bold transition";
+      }
+
+      // Filter cards
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openLocationModal(key) {
+      const data = locationData[key];
+      if (!data) return;
+
+      document.getElementById('loc-modal-tag').innerText = data.tag;
+      document.getElementById('loc-modal-title').innerText = data.title;
+      document.getElementById('loc-modal-coords').innerText = data.coords;
+      document.getElementById('loc-modal-img').src = data.img;
+      document.getElementById('loc-modal-img-caption').innerText = data.imgCaption;
+      document.getElementById('loc-modal-desc').innerText = data.desc;
+      document.getElementById('loc-modal-transit').innerText = data.transit;
+
+      const amenContainer = document.getElementById('loc-modal-amenities');
+      amenContainer.innerHTML = data.amenities.map(a => `
+        <div class="p-3 bg-forest-950/70 border border-forest-800 rounded">
+          <div class="flex justify-between font-bold text-ivory-100">
+            <span>${a.name}</span>
+            <span class="text-gold-400">${a.dist}</span>
+          </div>
+          <p class="text-[11px] text-ivory-400 mt-1">${a.desc}</p>
+        </div>
+      `).join('');
+
+      const ctaContainer = document.getElementById('loc-modal-cta');
+      const propMap = {
+        coxsbazar: 3,
+        sylhet: 1,
+        ecoresort: 4,
+        dhaka: 2
+      };
+      const assignedPropId = propMap[key] || 3;
+
+      let buttonsHtml = '';
+      if (data.dedicatedUrl) {
+        buttonsHtml += `<a href="${data.dedicatedUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-forest-800 hover:bg-forest-700 text-gold-300 border border-gold-500/30 font-bold rounded text-xs uppercase tracking-wider inline-flex items-center space-x-1" title="Open Dedicated Showcase in New Tab"><span>Showcase</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>`;
+      }
+      buttonsHtml += `<button onclick="closeLocationModal(); openBookingModal(${assignedPropId});" class="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded text-xs uppercase tracking-wider shadow">Reserve Stay</button>`;
+      ctaContainer.innerHTML = buttonsHtml;
+
+      document.getElementById('location-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLocationModal() {
+      document.getElementById('location-modal').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

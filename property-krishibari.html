@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="images/favicon-monogram.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishibari Eco-Resort & Agro Farm | Sustainable Agro-Tourism & Estate Living — Gazipur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#030E07',
+              900: '#072113',
+              850: '#092917',
+              800: '#0D3320',
+              700: '#144B30',
+              600: '#1C6642',
+            },
+            gold: {
+              300: '#E5C378',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A48240',
+            },
+            ivory: {
+              100: '#FFFFFF',
+              200: '#FDFBF7',
+              300: '#FBF9F5',
+              400: '#F4F1EA',
+              500: '#D8D3C8',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #030E07; color: #FBF9F5; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #030E07; }
+    ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+    .hero-gradient {
+      background: linear-gradient(180deg, rgba(3, 14, 7, 0.35) 0%, rgba(3, 14, 7, 0.75) 70%, #030E07 100%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-forest-950">
+
+  <!-- TOP NAVIGATION -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-forest-950/80 backdrop-blur-md border-b border-gold-500/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <img src="images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-10 w-auto object-contain">
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest text-ivory-300">
+        <a href="#experience" class="hover:text-gold-400 transition">Agro-Sanctuary</a>
+        <a href="#gallery" class="hover:text-gold-400 transition">Visual Gallery</a>
+        <a href="#villas" class="hover:text-gold-400 transition">Lakefront Lodges</a>
+        <a href="#location" class="hover:text-gold-400 transition">Surroundings & Map</a>
+        <a href="#amenities" class="hover:text-gold-400 transition">Nearby Attractions</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <a href="index.html#destinations" class="text-xs uppercase tracking-wider text-ivory-400 hover:text-gold-300 hidden sm:inline">
+          &larr; All Destinations
+        </a>
+        <a href="index.html#booking" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-widest transition shadow-lg">
+          Check Availability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CINEMATIC AGRO-SANCTUARY HERO -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85" alt="Krishi Bari Gazipur Organic Farmlands" class="w-full h-full object-cover scale-105 animate-pulse duration-1000">
+      <div class="absolute inset-0 hero-gradient"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 bg-forest-900/80 border border-gold-400/40 text-[10px] uppercase tracking-[0.3em] text-gold-300 rounded">
+        <i data-lucide="sprout" class="w-3.5 h-3.5 text-gold-400"></i>
+        <span>Rajendrapur · Bhawal Sal Forest Basin · Gazipur</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl text-ivory-100 leading-tight">
+        Iconic Landmark Krishi Bari Eco-Resort
+      </h1>
+
+      <p class="font-serif text-lg sm:text-2xl text-gold-300 italic font-light max-w-3xl mx-auto">
+        Sustainable Agro-Tourism, Lakefront Serenity & Farm-to-Fork Artistry
+      </p>
+
+      <p class="text-xs sm:text-sm text-ivory-300 font-light max-w-2xl mx-auto leading-relaxed">
+        Spanning over 60 acres of certified organic farmlands, indigenous orchards, and freshwater lagoons in Gazipur, Krishi Bari offers handcrafted bamboo pavilions, pure farm-to-table dining, and deep restorative tranquility just 45 minutes from Dhaka.
+      </p>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#villas" class="w-full sm:w-auto px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-[0.2em] transition shadow-2xl">
+          Explore Lakefront Lodges
+        </a>
+        <a href="#location" class="w-full sm:w-auto px-8 py-3.5 bg-forest-900/80 hover:bg-forest-800 text-ivory-100 border border-gold-400/40 font-medium text-xs uppercase tracking-[0.2em] transition flex items-center justify-center space-x-2">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+          <span>View Surrounding Amenities</span>
+        </a>
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-left border-t border-gold-500/20">
+        <div class="p-3 bg-forest-950/70 border border-gold-500/20 rounded">
+          <span class="text-[9px] uppercase tracking-wider text-ivory-400 block">Farmland Estate</span>
+          <span class="font-serif text-lg font-bold text-gold-300">60 Acres</span>
+          <span class="text-[9px] text-ivory-500 block">100% Certified Organic</span>
+        </div>
+        <div class="p-3 bg-forest-950/70 border border-gold-500/20 rounded">
+          <span class="text-[9px] uppercase tracking-wider text-ivory-400 block">Airport Transit</span>
+          <span class="font-serif text-lg font-bold text-gold-300">45 Minutes</span>
+          <span class="text-[9px] text-ivory-500 block">From Dhaka Airport (DAC)</span>
+        </div>
+        <div class="p-3 bg-forest-950/70 border border-gold-500/20 rounded">
+          <span class="text-[9px] uppercase tracking-wider text-ivory-400 block">Water Body</span>
+          <span class="font-serif text-lg font-bold text-gold-300">Fresh Lakefront</span>
+          <span class="text-[9px] text-ivory-500 block">Wooden Pier & Boating</span>
+        </div>
+        <div class="p-3 bg-forest-950/70 border border-gold-500/20 rounded">
+          <span class="text-[9px] uppercase tracking-wider text-ivory-400 block">Eco-Residences</span>
+          <span class="font-serif text-lg font-bold text-gold-300">16 Lodges</span>
+          <span class="text-[9px] text-ivory-500 block">Handcrafted Bamboo & Teak</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGRO-TOURISM & SERENITY NARRATIVE -->
+  <section id="experience" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block">Rajendrapur Agro-Ecology</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ivory-100 leading-tight">
+          Where Ancient Farming Traditions Harmonize with Modern Luxury Retreat
+        </h2>
+        <div class="w-16 h-0.5 bg-gold-400"></div>
+        <p class="text-xs sm:text-sm text-ivory-300 font-light leading-relaxed">
+          Situated on the quiet countryside fringes of Gazipur near the Bhawal Sal Forest, Iconic Landmark Krishi Bari is dedicated to agro-ecology, biodiversity restoration, and restorative calm. Far from metropolitan noise, guests wake to water ripples, blooming lilies, and organic orchard breezes.
+        </p>
+        <p class="text-xs sm:text-sm text-ivory-300 font-light leading-relaxed">
+          Stroll along zero-chemical crop fields, harvest your own organic herbs with our horticulturists, embark on sunset wooden boat excursions on the private lagoon, and dine on authentic heirloom recipes prepared by Michelin-trained Bengali culinary masters.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 pt-2 text-xs">
+          <div class="border-l-2 border-gold-400/60 pl-4 space-y-1">
+            <span class="font-serif text-2xl text-gold-300 font-bold">100% Non-Toxic</span>
+            <span class="text-[10px] uppercase tracking-wider text-ivory-400 block">Zero Synthetic Chemicals</span>
+          </div>
+          <div class="border-l-2 border-gold-400/60 pl-4 space-y-1">
+            <span class="font-serif text-2xl text-gold-300 font-bold">Bio-Reserve</span>
+            <span class="text-[10px] uppercase tracking-wider text-ivory-400 block">Native Birds & Pollinators</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="relative h-96 border border-gold-500/20 rounded overflow-hidden shadow-2xl group">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Lakefront Pavilion Pier" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <div class="absolute bottom-3 left-3 bg-forest-950/80 px-3 py-1 rounded text-[10px] text-gold-300">
+            Private Waterfront Pier & Pavilion
+          </div>
+        </div>
+        <div class="relative h-96 sm:translate-y-8 border border-gold-500/20 rounded overflow-hidden shadow-2xl group">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80" alt="Lakefront Heritage Lodge" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <div class="absolute bottom-3 left-3 bg-forest-950/80 px-3 py-1 rounded text-[10px] text-gold-300">
+            Lakefront Heritage Bamboo Lodge
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMMERSIVE VISUAL GALLERY -->
+  <section id="gallery" class="py-20 bg-forest-900/40 border-y border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col sm:flex-row justify-between items-baseline border-b border-forest-800 pb-6">
+        <div>
+          <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block mb-1">Visual Preview</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ivory-100">Immersive Countryside Photography</h2>
+        </div>
+        <span class="text-xs text-gold-400 uppercase tracking-widest mt-2 sm:mt-0">Authentic High-Definition Imagery</span>
+      </div>
+
+      <!-- 6-Image Showcase Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1 -->
+        <div class="relative h-72 border border-gold-500/20 rounded overflow-hidden group cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85', 'Sunrise over Certified Organic Farmlands')">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Organic Farmlands" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <span class="text-[10px] text-gold-400 uppercase tracking-wider block">Landscape</span>
+              <span class="font-serif text-base text-ivory-100 font-bold">Dawn over Organic Farmlands</span>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-gold-400 opacity-0 group-hover:opacity-100 transition"></i>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="relative h-72 border border-gold-500/20 rounded overflow-hidden group cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85', 'Lakefront Wooden Pier & Dining Pavilion')">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Lakefront Pier" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <span class="text-[10px] text-gold-400 uppercase tracking-wider block">Waterfront</span>
+              <span class="font-serif text-base text-ivory-100 font-bold">Lakefront Wooden Pier Pavilion</span>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-gold-400 opacity-0 group-hover:opacity-100 transition"></i>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="relative h-72 border border-gold-500/20 rounded overflow-hidden group cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85', 'Traditional Verandah at Countryside Lodge')">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Countryside Lodge" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <span class="text-[10px] text-gold-400 uppercase tracking-wider block">Residences</span>
+              <span class="font-serif text-base text-ivory-100 font-bold">Heritage Bamboo Verandah</span>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-gold-400 opacity-0 group-hover:opacity-100 transition"></i>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="relative h-72 border border-gold-500/20 rounded overflow-hidden group cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1600&q=85', 'Farm-to-Fork Organic Culinary Studio')">
+          <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80" alt="Farm to Fork" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <span class="text-[10px] text-gold-400 uppercase tracking-wider block">Gastronomy</span>
+              <span class="font-serif text-base text-ivory-100 font-bold">Farm-to-Fork Culinary Table</span>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-gold-400 opacity-0 group-hover:opacity-100 transition"></i>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="relative h-72 border border-gold-500/20 rounded overflow-hidden group cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85', 'Waterfront Master Suite with Private Lawn')">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Waterfront Suite" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <span class="text-[10px] text-gold-400 uppercase tracking-wider block">Interiors</span>
+              <span class="font-serif text-base text-ivory-100 font-bold">Lakefront Sanctuary Bedroom</span>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-gold-400 opacity-0 group-hover:opacity-100 transition"></i>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="relative h-72 border border-gold-500/20 rounded overflow-hidden group cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=85', 'Bhawal Sal Forest Trail & Natural Arboretums')">
+          <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" alt="Sal Forest Trail" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <span class="text-[10px] text-gold-400 uppercase tracking-wider block">Nature</span>
+              <span class="font-serif text-base text-ivory-100 font-bold">Bhawal Sal Forest Trail</span>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-gold-400 opacity-0 group-hover:opacity-100 transition"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURROUNDING ATTRACTIONS & TRAVEL ACCESSIBILITY -->
+  <section id="location" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div>
+      <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block mb-1">Geographic Grounding</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-ivory-100">Location, Surroundings & Transit Access</h2>
+      <p class="text-xs sm:text-sm text-ivory-400 font-light mt-2 max-w-2xl">
+        Factually verified distances, transportation corridors, and nearby eco-attractions connecting Krishi Bari to North Dhaka and Gazipur.
+      </p>
+    </div>
+
+    <!-- 2 Cols: Interactive Map Illustration + Verified Nearby Amenities -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Map & Access Card (7 Cols) -->
+      <div class="lg:col-span-7 bg-forest-900 border border-gold-500/20 rounded p-6 space-y-6">
+        <div class="flex justify-between items-center pb-3 border-b border-forest-800">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="map" class="w-5 h-5 text-gold-400"></i>
+            <h3 class="font-serif text-xl font-bold text-ivory-100">Rajendrapur Basin GPS Map</h3>
+          </div>
+          <span class="text-[10px] font-mono text-gold-400">24.0854° N, 90.4372° E</span>
+        </div>
+
+        <!-- Stylized Dark Map Graphic -->
+        <div class="relative h-80 bg-forest-950 border border-forest-800 rounded overflow-hidden flex flex-col justify-between p-6">
+          <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="grid-krishi" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#C5A059" stroke-width="0.5"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid-krishi)" />
+              <path d="M 180 320 Q 200 160 210 0" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4" />
+            </svg>
+          </div>
+
+          <!-- Region Labels -->
+          <div class="relative z-10 flex justify-between items-start">
+            <div class="p-3 bg-emerald-500/10 border border-emerald-400/30 rounded text-left">
+              <span class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider block">Bhawal Sal Forest</span>
+              <span class="text-[9px] text-ivory-400">Protected National Park</span>
+            </div>
+
+            <div class="p-3 bg-blue-500/10 border border-blue-400/30 rounded text-right">
+              <span class="text-[10px] text-blue-300 font-bold uppercase tracking-wider block">Turag River Basin</span>
+              <span class="text-[9px] text-ivory-400">Freshwater Lagoons & Wetlands</span>
+            </div>
+          </div>
+
+          <!-- Central Property Pin -->
+          <div class="relative z-10 my-auto text-center space-y-2">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 bg-gold-500 text-forest-950 font-bold rounded shadow-2xl">
+              <i data-lucide="map-pin" class="w-4 h-4 text-forest-950 animate-bounce"></i>
+              <span class="text-xs uppercase tracking-wider">Iconic Landmark Krishi Bari</span>
+            </div>
+            <p class="text-[11px] text-ivory-300">Exact Address: Krishi Bari Road, Rajendrapur, Gazipur 1703</p>
+          </div>
+
+          <div class="relative z-10 flex justify-between text-[10px] text-ivory-400 border-t border-forest-800 pt-3">
+            <span>&larr; South: Dhaka Airport DAC (38 km / 45 min)</span>
+            <span>North: Mymensingh Highway (12 km) &rarr;</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-xs">
+          <div class="p-3 bg-forest-950/60 rounded border border-forest-800">
+            <span class="text-[10px] text-ivory-400 block">Highway Express:</span>
+            <span class="text-ivory-100 font-semibold block mt-0.5">North Dhaka to Estate</span>
+            <span class="text-[10px] text-gold-400">45 min via Elevated Road</span>
+          </div>
+          <div class="p-3 bg-forest-950/60 rounded border border-forest-800">
+            <span class="text-[10px] text-ivory-400 block">Chauffeur SUV:</span>
+            <span class="text-ivory-100 font-semibold block mt-0.5">Airport Pick-up</span>
+            <span class="text-[10px] text-gold-400">Private Land Cruiser transfer</span>
+          </div>
+          <div class="p-3 bg-forest-950/60 rounded border border-forest-800">
+            <span class="text-[10px] text-ivory-400 block">Private Helipad:</span>
+            <span class="text-ivory-100 font-semibold block mt-0.5">Estate Touchdown</span>
+            <span class="text-[10px] text-gold-400">15 min flight from Dhaka</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Surrounding Amenities & Attractions (5 Cols) -->
+      <div class="lg:col-span-5 bg-forest-900 border border-gold-500/20 rounded p-6 space-y-5">
+        <div class="pb-3 border-b border-forest-800">
+          <h3 class="font-serif text-xl font-bold text-ivory-100">Nearby Verified Attractions</h3>
+          <p class="text-[11px] text-ivory-400">Prominent agro-ecology sites, nature trails, and transit corridors.</p>
+        </div>
+
+        <div class="space-y-3.5 text-xs">
+
+          <div class="p-3 bg-forest-950/70 border border-forest-800 rounded flex items-start space-x-3">
+            <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded shrink-0">
+              <i data-lucide="trees" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <span class="font-bold text-ivory-100">Bhawal National Sal Forest</span>
+                <span class="text-gold-400 font-semibold">6 km (10 mins)</span>
+              </div>
+              <p class="text-[11px] text-ivory-400 mt-0.5">5,022-hectare historic deciduous sal tree national park with natural trekking paths and wildlife.</p>
+            </div>
+          </div>
+
+          <div class="p-3 bg-forest-950/70 border border-forest-800 rounded flex items-start space-x-3">
+            <div class="p-2 bg-green-500/10 text-green-400 rounded shrink-0">
+              <i data-lucide="sprout" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <span class="font-bold text-ivory-100">Certified Organic Farmlands</span>
+                <span class="text-gold-400 font-semibold">0 Meters (On-site)</span>
+              </div>
+              <p class="text-[11px] text-ivory-400 mt-0.5">60 contiguous acres of non-GMO heirloom crops, mango orchards, and honeybee apiaries.</p>
+            </div>
+          </div>
+
+          <div class="p-3 bg-forest-950/70 border border-forest-800 rounded flex items-start space-x-3">
+            <div class="p-2 bg-blue-500/10 text-blue-400 rounded shrink-0">
+              <i data-lucide="waves" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <span class="font-bold text-ivory-100">Turag River & Fresh Lakefront</span>
+                <span class="text-gold-400 font-semibold">2 km (5 mins)</span>
+              </div>
+              <p class="text-[11px] text-ivory-400 mt-0.5">Freshwater wetland promenade with private wooden catamaran excursions and sunset views.</p>
+            </div>
+          </div>
+
+          <div class="p-3 bg-forest-950/70 border border-forest-800 rounded flex items-start space-x-3">
+            <div class="p-2 bg-amber-500/10 text-amber-400 rounded shrink-0">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <span class="font-bold text-ivory-100">Traditional Terracotta Craft Village</span>
+                <span class="text-gold-400 font-semibold">8 km (15 mins)</span>
+              </div>
+              <p class="text-[11px] text-ivory-400 mt-0.5">Centuries-old clay artisan pottery wheels producing handmade cookware, tiles, and sculptures.</p>
+            </div>
+          </div>
+
+          <div class="p-3 bg-forest-950/70 border border-forest-800 rounded flex items-start space-x-3">
+            <div class="p-2 bg-gold-500/10 text-gold-400 rounded shrink-0">
+              <i data-lucide="plane" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <span class="font-bold text-ivory-100">Hazrat Shahjalal Int. Airport (DAC)</span>
+                <span class="text-gold-400 font-semibold">38 km (45 mins)</span>
+              </div>
+              <p class="text-[11px] text-ivory-400 mt-0.5">Direct expressway connectivity from Dhaka's international gateway directly to estate gates.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LUXURY VILLAS & SUITES -->
+  <section id="villas" class="py-24 bg-forest-950 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="text-center space-y-3">
+      <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block">Private Residences</span>
+      <h2 class="font-serif text-3xl sm:text-5xl text-ivory-100">Lakefront Lodges & Agro-Sanctuary Suites</h2>
+      <p class="text-xs sm:text-sm text-ivory-400 font-light max-w-2xl mx-auto">
+        Constructed from mature treated bamboo, terracotta brick, and handcrafted teak to embody sustainable Bengali architectural heritage.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Villa 1 -->
+      <div class="bg-forest-900 border border-gold-500/20 rounded overflow-hidden group hover:border-gold-400 transition shadow-2xl">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Lakefront Heritage Bamboo Villa" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <div class="absolute top-3 left-3 bg-forest-950/90 text-gold-300 border border-gold-500/30 px-2.5 py-1 text-[10px] uppercase font-semibold">
+            Signature Waterfront
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-ivory-100 group-hover:text-gold-300 transition">
+            Lakefront Bamboo Villa
+          </h3>
+          <p class="text-xs text-ivory-400 font-light leading-relaxed">
+            120 sqm standalone waterfront villa with a private cantilevered wooden pier, open-air rainwater shower, outdoor hammocks, and lake view dining verandah.
+          </p>
+          <div class="pt-4 border-t border-forest-800 flex justify-between items-center">
+            <div>
+              <span class="text-[10px] text-ivory-500 uppercase block">Starting from</span>
+              <span class="font-serif text-xl font-bold text-gold-300">BDT 24,000</span>
+              <span class="text-[10px] text-ivory-400">/ night</span>
+            </div>
+            <a href="index.html#booking" class="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded">
+              Book Villa
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Villa 2 -->
+      <div class="bg-forest-900 border border-gold-500/20 rounded overflow-hidden group hover:border-gold-400 transition shadow-2xl">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Agro-Sanctuary Garden Suite" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <div class="absolute top-3 left-3 bg-forest-950/90 text-gold-300 border border-gold-500/30 px-2.5 py-1 text-[10px] uppercase font-semibold">
+            Garden & Orchard
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-ivory-100 group-hover:text-gold-300 transition">
+            Agro-Sanctuary Garden Suite
+          </h3>
+          <p class="text-xs text-ivory-400 font-light leading-relaxed">
+            85 sqm suite surrounded by fragrant indigenous herbs and mango trees, featuring private clay patio, herbal tea bar, and artisanal morning breakfast basket.
+          </p>
+          <div class="pt-4 border-t border-forest-800 flex justify-between items-center">
+            <div>
+              <span class="text-[10px] text-ivory-500 uppercase block">Starting from</span>
+              <span class="font-serif text-xl font-bold text-gold-300">BDT 18,000</span>
+              <span class="text-[10px] text-ivory-400">/ night</span>
+            </div>
+            <a href="index.html#booking" class="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded">
+              Book Suite
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Villa 3 -->
+      <div class="bg-forest-900 border border-gold-500/20 rounded overflow-hidden group hover:border-gold-400 transition shadow-2xl">
+        <div class="relative h-64 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Forest Haven Family Bungalow" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <div class="absolute top-3 left-3 bg-forest-950/90 text-gold-300 border border-gold-500/30 px-2.5 py-1 text-[10px] uppercase font-semibold">
+            Family Haven
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-ivory-100 group-hover:text-gold-300 transition">
+            Forest Haven Family Bungalow
+          </h3>
+          <p class="text-xs text-ivory-400 font-light leading-relaxed">
+            160 sqm 2-bedroom estate bungalow with expansive lawn, outdoor barbecue fireplace, dedicated butler service, and private children's nature exploration kits.
+          </p>
+          <div class="pt-4 border-t border-forest-800 flex justify-between items-center">
+            <div>
+              <span class="text-[10px] text-ivory-500 uppercase block">Starting from</span>
+              <span class="font-serif text-xl font-bold text-gold-300">BDT 32,000</span>
+              <span class="text-[10px] text-ivory-400">/ night</span>
+            </div>
+            <a href="index.html#booking" class="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded">
+              Book Bungalow
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-ivory-200 hover:text-gold-400 p-2">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <div class="max-w-5xl w-full text-center space-y-3">
+      <img id="lightbox-img" src="" alt="Fullscreen Preview" class="max-h-[80vh] w-auto mx-auto rounded border border-gold-500/30 shadow-2xl">
+      <p id="lightbox-caption" class="font-serif text-lg text-gold-300 italic"></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest-950 border-t border-forest-800 py-12 text-center text-xs text-ivory-400 space-y-4">
+    <img src="images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-10 w-auto mx-auto object-contain">
+    <p class="font-serif text-sm text-ivory-200">ICONIC LANDMARK LTD. — International Hospitality & Luxury Developments</p>
+    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-2 text-gold-400">
+      <a href="index.html" class="hover:underline">Public Portal</a>
+      <a href="admin.html" target="_blank" rel="noopener noreferrer" class="hover:underline" title="Open Admin PMS in New Tab">Centralized Management (PMS)</a>
+      <a href="property-coxsbazar.html" target="_blank" rel="noopener noreferrer" class="hover:underline" title="Open in New Tab">Cox's Bazar Showcase</a>
+      <a href="property-sylhet.html" target="_blank" rel="noopener noreferrer" class="hover:underline" title="Open in New Tab">Sylhet Showcase</a>
+      <a href="property-dhaka.html" target="_blank" rel="noopener noreferrer" class="hover:underline" title="Open in New Tab">Dhaka Grand Showcase</a>
+      <a href="report.html" target="_blank" class="hover:underline">Financial Reports</a>
+    </div>
+    <p class="text-[10px] text-ivory-500">&copy; 2026 Iconic Landmark Ltd. All Rights Reserved. Fully Certified Luxury Hospitality Ecosystem.</p>
+  </footer>
+
+  <script>
+    function openLightbox(url, caption) {
+      document.getElementById('lightbox-img').src = url;
+      document.getElementById('lightbox-caption').innerText = caption;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
