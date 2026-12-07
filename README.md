@@ -18,7 +18,9 @@ including cPanel `public_html`.
 | `js/site-config.js` | **Your WhatsApp number and reservations email** |
 | `js/lucide.min.js` | Icon library (bundled, no outside download) |
 | `images/`, `favicon.ico` | Logos and icons |
-| `.htaccess` | HTTPS redirect, security headers, compression, caching |
+| `404.html` | Friendly "page not found" page |
+| `robots.txt` | Keeps search engines away from `admin.html` |
+| `.htaccess` | HTTPS redirect, security headers, compression, caching, 404 page |
 
 ## How bookings work without a server
 
@@ -45,7 +47,7 @@ If `whatsappNumber` is empty, WhatsApp opens and the guest picks the chat themse
 ## Upload to cPanel
 
 1. cPanel → **File Manager** → open `public_html`.
-2. Upload every file and folder from this repository **except** `README.md`
+2. Upload every file and folder from this repository **except** `README.md` and `.nojekyll`
    (or download the repo as a ZIP, upload it, and choose **Extract**).
 3. Make sure hidden files are shown (Settings → "Show Hidden Files") so `.htaccess` is uploaded too.
 4. Turn on free SSL: cPanel → **SSL/TLS Status** → Run AutoSSL. The `.htaccess` sends everyone to `https://`.
@@ -57,7 +59,7 @@ username + password, never the password itself.
 
 Usernames: `admin`, `admin@iconiclandmark.com`, `reservations@iconiclandmark.com`,
 `finance@iconiclandmark.com`, `concierge@iconiclandmark.com`.
-The password is the same one used in the original project. **Change it before going live.**
+The password is the same one used in the original project. **This repository is public, so change the password before going live.**
 
 ### Change the admin password
 
@@ -79,3 +81,8 @@ payment or staff data into these files.
 - Property photos load from Unsplash (stock photos). Replace them with your own photos when ready.
 - Bank account details in the guest portal (`index.html`) must be checked and set to your real account.
 - Page styling loads Tailwind CSS from `cdn.tailwindcss.com`, so visitors need internet access to that site.
+
+## Live preview
+
+This repository is also published with GitHub Pages:
+https://masumbillahmusa.github.io/iconic-landmark-static/

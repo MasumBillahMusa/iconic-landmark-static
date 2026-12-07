@@ -17,7 +17,8 @@
 # 3. Disable Directory Browsing
 Options -Indexes
 
-# 4. Custom Error Handling (Optional / Default Fallbacks)
+# 4. Custom Error Page & Default Index
+ErrorDocument 404 /404.html
 DirectoryIndex index.html index.php
 
 # 5. Security Headers
