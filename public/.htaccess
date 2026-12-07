@@ -10,6 +10,12 @@
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Clean addresses: /admin serves admin.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
   # 2. Block direct access to hidden files, sensitive configs & source code
   RewriteRule ^(\.env|\.git|\.htaccess|\.sql|\.sqlite|composer\.(json|lock)|package(-lock)?\.json|README\.md) - [F,L,NC]
 </IfModule>
@@ -54,4 +60,6 @@ AddType application/manifest+json .webmanifest
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType text/javascript "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
+

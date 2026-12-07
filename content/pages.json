@@ -1,0 +1,58 @@
+{
+  "index": {
+    "route": "",
+    "title": "ICONIC LANDMARK LTD. | Luxury Hotels, Resorts & Real Estate Developments",
+    "description": "ICONIC LANDMARK LTD. — Premier luxury hotels, beachfront resorts, eco-sanctuaries, and prime real estate developments across Bangladesh.",
+    "bodyClass": "font-sans antialiased selection:bg-gold-500 selection:text-forest-950 [--color-ivory-500:#E8E2D8]",
+    "noindex": false
+  },
+  "admin": {
+    "route": "admin",
+    "title": "ICONIC LANDMARK LTD. — Luxury Hotels, Resorts & Real Estate Management Suite",
+    "description": null,
+    "bodyClass": "font-sans text-xs antialiased flex h-screen overflow-hidden bg-forest-950",
+    "noindex": true
+  },
+  "property-coxsbazar": {
+    "route": "property-coxsbazar",
+    "title": "Iconic Landmark Bayview Resort & Residences | Oceanfront Luxury Real Estate & Resort — Cox's Bazar",
+    "description": "Beachfront villas and suites on Inani Beach, Cox's Bazar, with sunset views over the Bay of Bengal.",
+    "bodyClass": "font-sans antialiased selection:bg-gold-500 selection:text-forest-950",
+    "noindex": false
+  },
+  "property-dhaka": {
+    "route": "property-dhaka",
+    "title": "Iconic Landmark Royal Enclave & Suites | Diplomatic Penthouse & Luxury Residences — Dhaka",
+    "description": "Penthouse suites, a rooftop infinity pool and fine dining in Gulshan-2, Dhaka.",
+    "bodyClass": "font-sans antialiased selection:bg-gold-500 selection:text-forest-950",
+    "noindex": false
+  },
+  "property-krishibari": {
+    "route": "property-krishibari",
+    "title": "Krishibari Eco-Resort & Agro Farm | Sustainable Agro-Tourism & Estate Living — Gazipur",
+    "description": "Lakeside eco-cottages and an organic farm retreat near Bhawal forest, Gazipur.",
+    "bodyClass": "font-sans antialiased selection:bg-gold-500 selection:text-forest-950",
+    "noindex": false
+  },
+  "property-sylhet": {
+    "route": "property-sylhet",
+    "title": "Grand Valley Tea Resort & Wellness Spa | Luxury Tea Estate & Eco-Resort — Sylhet",
+    "description": "Teakwood villas, plunge pools and spa among the tea gardens of Sreemangal, Sylhet.",
+    "bodyClass": "font-sans antialiased selection:bg-gold-500 selection:text-forest-950",
+    "noindex": false
+  },
+  "report": {
+    "route": "report",
+    "title": "Executive Portfolio & Revenue Report — ICONIC LANDMARK LTD. | Hotels, Resorts & Real Estate",
+    "description": "Portfolio and revenue report for Iconic Landmark Ltd.",
+    "bodyClass": "p-6 md:p-12 max-w-6xl mx-auto min-h-screen",
+    "noindex": false
+  },
+  "404": {
+    "route": null,
+    "title": "Page Not Found — ICONIC LANDMARK LTD.",
+    "description": null,
+    "bodyClass": "",
+    "noindex": false
+  }
+}
