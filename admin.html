@@ -8,46 +8,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ICONIC LANDMARK LTD. — Luxury Hotels, Resorts & Real Estate Management Suite</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/admin.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="js/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            forest: {
-              950: '#030E07',
-              900: '#072113',
-              850: '#092917',
-              800: '#0D3320',
-              700: '#144B30',
-              600: '#1C6642',
-            },
-            gold: {
-              300: '#E5C378',
-              400: '#D4AF37',
-              500: '#C5A059',
-              600: '#A48240',
-            },
-            ivory: {
-              100: '#FFFFFF',
-              200: '#FDFBF7',
-              300: '#FBF9F5',
-              400: '#F4F1EA',
-              500: '#D8D3C8',
-            }
-          },
-          fontFamily: {
-            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
   <style>
     body { background-color: #030E07; color: #FBF9F5; }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -242,7 +207,7 @@
           <span class="px-3 text-[10px] uppercase tracking-widest text-gold-500/80 font-bold">Commercial & CRM</span>
           <a href="#leads" onclick="switchTab('leads')" id="nav-leads" class="flex items-center justify-between px-3 py-2 rounded text-ivory-400 hover:text-ivory-100 hover:bg-forest-900/60 transition">
             <div class="flex items-center space-x-2.5">
-              <i data-lucide="filter" class="w-4 h-4 text-blue-400"></i>
+              <i data-lucide="funnel" class="w-4 h-4 text-blue-400"></i>
               <span>Platform Enquiries & Leads</span>
             </div>
             <span class="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/40">9 Active</span>
@@ -411,7 +376,7 @@
         <div onclick="switchTab('leads')" class="p-4 bg-forest-900 border border-amber-500/30 rounded hover:border-amber-400 cursor-pointer transition group">
           <div class="flex justify-between items-start text-ivory-400">
             <span class="text-[10px] uppercase tracking-wider group-hover:text-amber-300">Enquiries / Leads</span>
-            <i data-lucide="filter" class="w-4 h-4 text-amber-400"></i>
+            <i data-lucide="funnel" class="w-4 h-4 text-amber-400"></i>
           </div>
           <div id="kpi-leads" class="font-serif text-xl md:text-2xl text-amber-300 font-bold mt-1">9 Active</div>
           <div id="kpi-leads-sub" class="text-[9px] text-amber-400 mt-1 flex items-center space-x-1">
@@ -1168,11 +1133,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-ivory-400 mb-1">Check-in Date</label>
-            <input type="date" value="2026-12-01" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+            <input type="date" id="manual-checkin" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
           </div>
           <div>
             <label class="block text-ivory-400 mb-1">Check-out Date</label>
-            <input type="date" value="2026-12-04" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
+            <input type="date" id="manual-checkout" class="w-full bg-forest-950 border border-gold-500/30 rounded p-2 text-ivory-100 focus:outline-none">
           </div>
         </div>
         <div>
@@ -1501,7 +1466,14 @@
     }
 
     // Channel B Manual Booking Modal
+    function isoDateAhead(n) {
+      const d = new Date(); d.setDate(d.getDate() + n);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
     function openManualReservationModal(guestName = '', guestEmail = '') {
+      const mi = document.getElementById('manual-checkin'), mo = document.getElementById('manual-checkout');
+      if (mi && !mi.value) mi.value = isoDateAhead(0);
+      if (mo && !mo.value) mo.value = isoDateAhead(3);
       if (guestName) document.getElementById('manual-guest-name').value = guestName;
       if (guestEmail) document.getElementById('manual-guest-email').value = guestEmail;
       document.getElementById('manual-modal').classList.remove('hidden');

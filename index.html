@@ -8,46 +8,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ICONIC LANDMARK LTD. | Luxury Hotels, Resorts & Real Estate Developments</title>
   <meta name="description" content="ICONIC LANDMARK LTD. — Premier luxury hotels, beachfront resorts, eco-sanctuaries, and prime real estate developments across Bangladesh.">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/index.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="js/lucide.min.js"></script>
   <script src="js/site-config.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            forest: {
-              950: '#030E07',
-              900: '#072113',
-              800: '#0D3320',
-              700: '#144B30',
-              600: '#1C6642',
-            },
-            gold: {
-              300: '#E5C378',
-              400: '#D4AF37',
-              500: '#C5A059',
-              600: '#A48240',
-            },
-            ivory: {
-              100: '#FFFFFF',
-              200: '#FDFBF7',
-              300: '#FBF9F5',
-              400: '#F4F1EA',
-              500: '#E8E2D8',
-            }
-          },
-          fontFamily: {
-            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
   <style>
     body { background-color: #030E07; color: #FBF9F5; }
     ::-webkit-scrollbar { width: 8px; }
@@ -151,7 +117,7 @@
               <i data-lucide="calendar" class="w-3 h-3"></i>
               <span>Arrival</span>
             </label>
-            <input type="date" value="2026-12-10" id="bar-checkin" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none">
+            <input type="date" value="" id="bar-checkin" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none">
           </div>
 
           <div class="space-y-1">
@@ -159,7 +125,7 @@
               <i data-lucide="calendar" class="w-3 h-3"></i>
               <span>Departure</span>
             </label>
-            <input type="date" value="2026-12-13" id="bar-checkout" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none">
+            <input type="date" value="" id="bar-checkout" class="w-full bg-forest-950 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 focus:outline-none">
           </div>
 
           <div class="space-y-1">
@@ -864,6 +830,21 @@
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
     const esc = (v) => IconicContact.escape(v);
+    document.addEventListener('DOMContentLoaded', () => {
+      const cin = document.getElementById('bar-checkin');
+      const cout = document.getElementById('bar-checkout');
+      if (cin && cout) {
+        cin.value = isoDate(7); cout.value = isoDate(10);
+        cin.min = isoDate(0); cout.min = isoDate(1);
+        cin.addEventListener('change', () => {
+          if (cout.value <= cin.value) {
+            const d = new Date(cin.value); d.setDate(d.getDate() + 1);
+            cout.value = d.toISOString().slice(0, 10);
+          }
+          cout.min = cin.value;
+        });
+      }
+    });
     const BOOKING_STORE_KEY = 'iconic_booking_requests';
     function loadBookingRequests() {
       try { return JSON.parse(localStorage.getItem(BOOKING_STORE_KEY)) || []; } catch (e) { return []; }
@@ -1009,11 +990,11 @@
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="text-gold-400 uppercase tracking-wider block mb-1">Arrival Date</label>
-                <input type="date" value="${bookingState.checkIn}" id="m-checkin" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+                <input type="date" value="${bookingState.checkIn}" min="${isoDate(0)}" id="m-checkin" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
               </div>
               <div>
                 <label class="text-gold-400 uppercase tracking-wider block mb-1">Departure Date</label>
-                <input type="date" value="${bookingState.checkOut}" id="m-checkout" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
+                <input type="date" value="${bookingState.checkOut}" min="${isoDate(1)}" id="m-checkout" class="w-full bg-forest-950 border border-gold-500/30 p-2.5 text-ivory-100 focus:outline-none">
               </div>
             </div>
             <div>

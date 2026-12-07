@@ -16,7 +16,9 @@ including cPanel `public_html`.
 | `admin.html` | Staff dashboard (sample data, password lock) |
 | `report.html` | Portfolio and revenue report |
 | `js/site-config.js` | **Your WhatsApp number and reservations email** |
-| `js/lucide.min.js` | Icon library (bundled, no outside download) |
+| `css/*.css` | Page styles, pre-built with Tailwind CSS 3.4.19 (one small file per page) |
+| `js/lucide.min.js` | Icon library, Lucide 1.88.0 (bundled, no outside download) |
+| `tools/` | Script to rebuild the CSS after design changes (not needed on the server) |
 | `images/`, `favicon.ico` | Logos and icons |
 | `404.html` | Friendly "page not found" page |
 | `robots.txt` | Keeps search engines away from `admin.html` |
@@ -47,7 +49,7 @@ If `whatsappNumber` is empty, WhatsApp opens and the guest picks the chat themse
 ## Upload to cPanel
 
 1. cPanel → **File Manager** → open `public_html`.
-2. Upload every file and folder from this repository **except** `README.md` and `.nojekyll`
+2. Upload every file and folder from this repository **except** `README.md`, `.nojekyll` and `tools/`
    (or download the repo as a ZIP, upload it, and choose **Extract**).
 3. Make sure hidden files are shown (Settings → "Show Hidden Files") so `.htaccess` is uploaded too.
 4. Turn on free SSL: cPanel → **SSL/TLS Status** → Run AutoSSL. The `.htaccess` sends everyone to `https://`.
@@ -80,7 +82,7 @@ payment or staff data into these files.
 - Admin dashboard numbers, bookings, KYC and leads are demo data.
 - Property photos load from Unsplash (stock photos). Replace them with your own photos when ready.
 - Bank account details in the guest portal (`index.html`) must be checked and set to your real account.
-- Page styling loads Tailwind CSS from `cdn.tailwindcss.com`, so visitors need internet access to that site.
+- Fonts load from Google Fonts. Everything else (styles, icons, scripts) is inside this repository.
 
 ## Free live preview (optional)
 
@@ -89,3 +91,9 @@ GitHub can host this site for free:
 2. Under "Branch", choose `main` and `/ (root)`, then click **Save**.
 3. After about a minute the site is live at
    https://masumbillahmusa.github.io/iconic-landmark-static/
+
+## Changing the design
+
+The pages use Tailwind CSS classes. The styles are pre-built into `css/`, so the site
+needs no Tailwind script at runtime. If you add or change classes in a page, rebuild with
+`sh tools/build-css.sh` (needs Node.js), then upload the changed `css/` files.
