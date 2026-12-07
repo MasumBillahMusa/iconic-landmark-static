@@ -9,7 +9,7 @@ window.ICONIC_CONFIG = {
   // WhatsApp number that receives booking requests.
   // Digits only, with country code, no "+" or spaces. Example: '8801711000000'
   // Leave empty ('') to let the guest choose the WhatsApp chat themselves.
-  whatsappNumber: '',
+  whatsappNumber: '8801812444497',
 
   // Email address that receives booking requests.
   reservationsEmail: 'reservations@iconiclandmark.com'
