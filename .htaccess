@@ -21,6 +21,9 @@ Options -Indexes
 ErrorDocument 404 /404.html
 DirectoryIndex index.html index.php
 
+# Correct file type for the web app manifest
+AddType application/manifest+json .webmanifest
+
 # 5. Security Headers
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"

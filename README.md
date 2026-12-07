@@ -19,7 +19,14 @@ including cPanel `public_html`.
 | `css/*.css` | Page styles, pre-built with Tailwind CSS 3.4.19 (one small file per page) |
 | `js/lucide.min.js` | Icon library, Lucide 1.88.0 (bundled, no outside download) |
 | `tools/` | Script to rebuild the CSS after design changes (not needed on the server) |
-| `images/`, `favicon.ico` | Logos and icons |
+| `favicon.ico` | Browser tab icon (16, 32 and 48 px) |
+| `site.webmanifest` | App name, colours and icons for phones ("Add to Home Screen") |
+| `images/logo-transparent.png` | Website logo, sized for the web |
+| `images/apple-touch-icon.png` | iPhone / iPad home screen icon (180 px) |
+| `images/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Android and app icons |
+| `images/og-image.jpg` | Preview picture when a link is shared on Facebook, WhatsApp, LinkedIn |
+| `images/favicon-*.png` | Tab icons in PNG |
+| `images/logo-full.png`, `logo-card.png`, `favicon-monogram.png` | Full-size brand files (for print and future use) |
 | `404.html` | Friendly "page not found" page |
 | `robots.txt` | Keeps search engines away from `admin.html` |
 | `.htaccess` | HTTPS redirect, security headers, compression, caching, 404 page |
@@ -91,6 +98,12 @@ GitHub can host this site for free:
 2. Under "Branch", choose `main` and `/ (root)`, then click **Save**.
 3. After about a minute the site is live at
    https://masumbillahmusa.github.io/iconic-landmark-static/
+
+## Link previews (Facebook, WhatsApp)
+
+Pages already include share tags and `images/og-image.jpg`. Some apps need the full web address
+of the picture. When your domain is live, change `content="images/og-image.jpg"` to
+`content="https://YOUR-DOMAIN/images/og-image.jpg"` in each page.
 
 ## Changing the design
 
