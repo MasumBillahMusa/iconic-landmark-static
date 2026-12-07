@@ -82,7 +82,10 @@ payment or staff data into these files.
 - Bank account details in the guest portal (`index.html`) must be checked and set to your real account.
 - Page styling loads Tailwind CSS from `cdn.tailwindcss.com`, so visitors need internet access to that site.
 
-## Live preview
+## Free live preview (optional)
 
-This repository is also published with GitHub Pages:
-https://masumbillahmusa.github.io/iconic-landmark-static/
+GitHub can host this site for free:
+1. In this repository, open **Settings → Pages**.
+2. Under "Branch", choose `main` and `/ (root)`, then click **Save**.
+3. After about a minute the site is live at
+   https://masumbillahmusa.github.io/iconic-landmark-static/
