@@ -1,4 +1,14 @@
 <script src="/js/lucide.min.js"></script>
+<script>
+  function toggleSiteMenu(force) {
+    var m = document.getElementById('site-menu'); if (!m) return;
+    var open = typeof force === 'boolean' ? force : m.classList.contains('hidden');
+    m.classList.toggle('hidden', !open);
+    document.querySelectorAll('.site-menu-btn').forEach(function (b) { b.setAttribute('aria-expanded', open); });
+  }
+  function closeSiteMenu() { toggleSiteMenu(false); }
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1024) closeSiteMenu(); });
+</script>
 <style>
     body { background-color: #030E07; color: #FBF9F5; }
     ::-webkit-scrollbar { width: 6px; }
@@ -17,7 +27,7 @@
         <img src="/images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-10 w-auto object-contain">
       </a>
 
-      <nav class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest text-ivory-300">
+      <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-xs uppercase tracking-widest text-ivory-300">
         <a href="#experience" class="hover:text-gold-400 transition">Urban Grandeur</a>
         <a href="#gallery" class="hover:text-gold-400 transition">Visual Gallery</a>
         <a href="#villas" class="hover:text-gold-400 transition">Palatial Suites</a>
@@ -25,21 +35,35 @@
         <a href="#amenities" class="hover:text-gold-400 transition">Nearby Attractions</a>
       </nav>
 
-      <div class="flex items-center space-x-4">
+      <div class="flex items-center gap-3 sm:gap-4">
         <a href="index.html#destinations" class="text-xs uppercase tracking-wider text-ivory-400 hover:text-gold-300 hidden sm:inline">
           &larr; All Destinations
         </a>
-        <a href="index.html#booking" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-widest transition shadow-lg">
-          Check Availability
+        <a href="index.html#booking" class="px-3 sm:px-5 py-2.5 whitespace-nowrap bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-widest transition shadow-lg">
+          <span class="sm:hidden">Book Now</span><span class="hidden sm:inline">Check Availability</span>
         </a>
+        <button type="button" onclick="toggleSiteMenu()" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false" class="site-menu-btn lg:hidden p-2 -mr-2 text-ivory-200 hover:text-gold-300 transition">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
       </div>
+    </div>
+    <!-- Mobile / tablet menu -->
+    <div id="site-menu" class="hidden lg:hidden border-t border-gold-500/20 bg-forest-950/95 backdrop-blur-md max-h-[calc(100svh-5rem)] overflow-y-auto">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-2 text-xs uppercase tracking-widest text-ivory-200">
+        <a href="#experience" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Urban Grandeur</a>
+        <a href="#gallery" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Visual Gallery</a>
+        <a href="#villas" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Palatial Suites</a>
+        <a href="#location" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Diplomatic Enclave & Map</a>
+        <a href="#amenities" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Nearby Attractions</a>
+        <a href="index.html#destinations" onclick="closeSiteMenu()" class="block py-3 text-gold-300 hover:text-gold-400 transition">&larr; All Destinations</a>
+      </nav>
     </div>
   </header>
 
   <!-- CINEMATIC METROPOLITAN HERO -->
-  <section class="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+  <section class="relative min-h-svh flex items-center justify-center overflow-hidden pt-28 pb-16 sm:pt-32">
     <div class="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=85" alt="Dhaka Gulshan Metropolitan Luxury Hotel" class="w-full h-full object-cover scale-105 animate-pulse duration-1000">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=85" alt="Dhaka Gulshan Metropolitan Luxury Hotel" class="w-full h-full object-cover scale-105">
       <div class="absolute inset-0 hero-gradient"></div>
     </div>
 
@@ -321,7 +345,7 @@
       </div>
 
       <!-- Verified Surrounding Amenities & Attractions (5 Cols) -->
-      <div class="lg:col-span-5 bg-forest-900 border border-gold-500/20 rounded-sm p-6 space-y-5">
+      <div id="amenities" class="lg:col-span-5 bg-forest-900 border border-gold-500/20 rounded-sm p-4 sm:p-6 space-y-5">
         <div class="pb-3 border-b border-forest-800">
           <h3 class="font-serif text-xl font-bold text-ivory-100">Nearby Verified Attractions</h3>
           <p class="text-[11px] text-ivory-400">Prominent diplomatic landmarks, shopping boutiques, and transit hubs.</p>

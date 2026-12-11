@@ -146,17 +146,17 @@
   <div id="admin-app" class="flex w-full h-screen overflow-hidden">
 
   <!-- MOBILE SIDEBAR OVERLAY -->
-  <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden"></div>
+  <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
 
   <!-- SIDEBAR NAVIGATION -->
-  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-50 w-64 bg-forest-950 border-r border-gold-500/20 flex flex-col justify-between shrink-0 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out">
+  <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-forest-950 border-r border-gold-500/20 flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
     <div>
       <!-- Brand Insignia -->
       <div class="h-16 flex items-center justify-between px-5 border-b border-forest-800 bg-forest-900/60">
         <a href="#dashboard" onclick="switchTab('dashboard')" class="flex items-center space-x-2">
           <img src="/images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-8 w-auto object-contain">
         </a>
-        <button onclick="toggleSidebar()" class="md:hidden text-ivory-400 hover:text-gold-400">
+        <button onclick="toggleSidebar()" aria-label="Close menu" class="lg:hidden text-ivory-400 hover:text-gold-400">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -276,15 +276,15 @@
   <main class="flex-1 flex flex-col overflow-hidden bg-forest-950">
 
     <!-- TOP APPLICATION BAR -->
-    <header class="h-16 border-b border-gold-500/20 bg-forest-900/70 backdrop-blur-md px-4 md:px-6 flex items-center justify-between shrink-0">
-      <div class="flex items-center space-x-3">
-        <button onclick="toggleSidebar()" class="md:hidden text-ivory-300 hover:text-gold-400 p-1">
+    <header class="h-16 border-b border-gold-500/20 bg-forest-900/70 backdrop-blur-md px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        <button onclick="toggleSidebar()" aria-label="Open menu" class="lg:hidden text-ivory-300 hover:text-gold-400 p-1">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
         <!-- Property Switcher -->
-        <div class="flex items-center space-x-2 bg-forest-950 border border-gold-500/30 px-3 py-1.5 rounded-sm">
+        <div class="flex items-center space-x-2 bg-forest-950 border border-gold-500/30 px-2 sm:px-3 py-1.5 rounded-sm min-w-0 max-w-full sm:max-w-md">
           <i data-lucide="building" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
-          <select id="property-filter" onchange="filterPropertyData(this.value)" class="bg-transparent text-xs text-ivory-100 focus:outline-hidden cursor-pointer">
+          <select id="property-filter" onchange="filterPropertyData(this.value)" class="bg-transparent text-xs text-ivory-100 focus:outline-hidden cursor-pointer min-w-0 w-full truncate">
             <option value="all" selected>All Properties (Portfolio Wide - 4 Estates)</option>
             <option value="coxsbazar">Iconic Landmark Bayview Resort, Cox's Bazar</option>
             <option value="sylhet">Iconic Landmark Heritage Resort & Spa, Sylhet</option>
@@ -294,20 +294,20 @@
         </div>
       </div>
 
-      <div class="flex items-center space-x-3">
-        <button onclick="openManualReservationModal()" class="px-3.5 py-1.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 rounded-sm shadow-sm transition">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="openManualReservationModal()" aria-label="New Channel B reservation" title="New Channel B reservation" class="px-3.5 py-1.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 rounded-sm shadow-sm transition">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Channel B Reservation</span>
+          <span class="hidden lg:inline">Channel B Reservation</span>
         </button>
 
-        <a href="report.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-gold-500/40 text-gold-300 hover:bg-gold-500/10 text-xs flex items-center space-x-1.5 rounded-sm transition">
+        <a href="report.html" target="_blank" rel="noopener noreferrer" aria-label="View report" title="View report" class="px-3 py-1.5 border border-gold-500/40 text-gold-300 hover:bg-gold-500/10 text-xs flex items-center space-x-1.5 rounded-sm transition">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">View Report (New Tab)</span>
+          <span class="hidden xl:inline">View Report (New Tab)</span>
         </a>
 
         <button onclick="logoutAdmin()" class="px-3 py-1.5 border border-red-500/40 text-red-300 hover:bg-red-500/10 text-xs flex items-center space-x-1.5 rounded-sm transition cursor-pointer" title="Sign out of administrative session">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Sign Out</span>
+          <span class="hidden lg:inline">Sign Out</span>
         </button>
       </div>
     </header>
@@ -316,7 +316,7 @@
     <div id="view-dashboard" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
 
       <!-- DYNAMIC KPI STATS CARDS WITH CLICKABLE NAVIGATION -->
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-3 md:gap-4">
 
         <!-- Stat 1: Total Revenue -->
         <div onclick="switchTab('sales-summary')" class="p-4 bg-forest-900 border border-gold-500/20 rounded-sm hover:border-gold-400 cursor-pointer transition group">
@@ -407,7 +407,7 @@
             <button onclick="switchTab('bookings')" class="text-[10px] uppercase tracking-wider text-gold-400 hover:text-gold-300">View All Bookings &rarr;</button>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
+            <table class="w-full min-w-[640px] text-left text-xs">
               <thead class="text-[10px] uppercase tracking-wider text-gold-500 border-b border-forest-800 pb-2">
                 <tr>
                   <th class="pb-2">Reference</th>
@@ -508,7 +508,7 @@
       <!-- KYC TABLE -->
       <div class="bg-forest-900 border border-gold-500/20 rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="w-full min-w-[640px] text-left text-xs">
             <thead class="bg-forest-950 text-gold-500 uppercase text-[10px] tracking-wider border-b border-forest-800">
               <tr>
                 <th class="px-5 py-3">ID / Document Number</th>
@@ -634,7 +634,7 @@
       <!-- LEADS TABLE -->
       <div class="bg-forest-900 border border-gold-500/20 rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="w-full min-w-[640px] text-left text-xs">
             <thead class="bg-forest-950 text-gold-500 uppercase text-[10px] tracking-wider border-b border-forest-800">
               <tr>
                 <th class="px-5 py-3">Lead Name</th>
@@ -731,7 +731,7 @@
       <!-- USERS TABLE -->
       <div class="bg-forest-900 border border-gold-500/20 rounded-sm overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="w-full min-w-[640px] text-left text-xs">
             <thead class="bg-forest-950 text-gold-500 uppercase text-[10px] tracking-wider border-b border-forest-800">
               <tr>
                 <th class="px-5 py-3">Employee / User ID</th>
@@ -826,7 +826,15 @@
         </div>
       </div>
 
-      <!-- GATEWAY BREAKDOWN & MONTHLY PROGRESSION -->
+    </div>
+
+    <!-- TAB 6: PROPERTIES & SUITES -->
+    <div id="view-properties" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 hidden">
+      <div class="pb-4 border-b border-forest-800">
+        <h2 class="font-serif text-2xl font-bold text-ivory-100">Properties &amp; Suites</h2>
+        <p class="text-xs text-ivory-400">All four estates with units, occupancy and average daily rate.</p>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <!-- 1. Cox's Bazar -->
@@ -868,12 +876,12 @@
               </div>
             </div>
           </div>
-          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+          <div class="p-5 pt-4 border-t border-forest-800 flex flex-wrap gap-3 justify-between items-center mt-2">
             <a href="property-coxsbazar.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
               <span>Preview Public Experience</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
-            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">Manage Suites</button>
+            <button onclick="switchTab('bookings')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">View Bookings</button>
           </div>
         </div>
 
@@ -916,12 +924,12 @@
               </div>
             </div>
           </div>
-          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+          <div class="p-5 pt-4 border-t border-forest-800 flex flex-wrap gap-3 justify-between items-center mt-2">
             <a href="property-sylhet.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
               <span>Preview Public Experience</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
-            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">Manage Suites</button>
+            <button onclick="switchTab('bookings')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">View Bookings</button>
           </div>
         </div>
 
@@ -964,12 +972,12 @@
               </div>
             </div>
           </div>
-          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+          <div class="p-5 pt-4 border-t border-forest-800 flex flex-wrap gap-3 justify-between items-center mt-2">
             <a href="property-krishibari.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
               <span>Preview Public Experience</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
-            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">Manage Suites</button>
+            <button onclick="switchTab('bookings')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">View Bookings</button>
           </div>
         </div>
 
@@ -1012,15 +1020,56 @@
               </div>
             </div>
           </div>
-          <div class="p-5 pt-0 border-t border-forest-800 flex justify-between items-center mt-2">
+          <div class="p-5 pt-4 border-t border-forest-800 flex flex-wrap gap-3 justify-between items-center mt-2">
             <a href="property-dhaka.html" target="_blank" class="text-xs text-gold-400 hover:text-gold-300 inline-flex items-center space-x-1 font-medium">
               <span>Preview Public Experience</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
-            <button onclick="switchTab('rooms')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">Manage Suites</button>
+            <button onclick="switchTab('bookings')" class="px-3 py-1 bg-forest-800 hover:bg-forest-700 text-ivory-200 text-xs rounded-sm border border-forest-700">View Bookings</button>
           </div>
         </div>
 
+      </div>
+    </div>
+
+    <!-- TAB 7: ALL BOOKINGS LEDGER -->
+    <div id="view-bookings" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-forest-800">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ivory-100">All Bookings Ledger</h2>
+          <p class="text-xs text-ivory-400">Every reservation across the four estates. Sample data: nothing here is saved to a server.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <select id="bookings-property-filter" onchange="renderBookingsLedger()" aria-label="Filter by property" class="flex-1 sm:flex-none bg-forest-900 border border-gold-500/30 px-3 py-2 text-xs text-ivory-100 rounded-sm focus:outline-hidden">
+            <option value="all">All properties</option>
+            <option value="coxsbazar">Cox's Bazar</option>
+            <option value="sylhet">Sylhet</option>
+            <option value="krishibari">Gazipur (Krishibari)</option>
+            <option value="dhaka">Dhaka</option>
+          </select>
+          <button onclick="openManualReservationModal()" class="px-3 py-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 rounded-sm transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>New Reservation</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-forest-900 border border-gold-500/20 rounded-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-xs">
+            <thead class="bg-forest-950 text-[10px] uppercase tracking-wider text-gold-500 border-b border-forest-800">
+              <tr>
+                <th class="px-4 py-3">Reference</th>
+                <th class="px-4 py-3">Guest</th>
+                <th class="px-4 py-3">Suite</th>
+                <th class="px-4 py-3">Channel</th>
+                <th class="px-4 py-3 text-right">Amount</th>
+                <th class="px-4 py-3 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-ledger-tbody" class="divide-y divide-forest-800/60 text-ivory-300"></tbody>
+          </table>
+        </div>
+        <p id="bookings-ledger-count" class="px-4 py-3 border-t border-forest-800 text-[11px] text-ivory-400"></p>
       </div>
     </div>
 
@@ -1183,6 +1232,7 @@
     function switchTab(tabId, filterValue = null) {
       // Hide all views
       const views = ['dashboard', 'kyc', 'leads', 'users', 'sales-summary', 'bookings', 'properties'];
+      if (tabId === 'bookings') renderBookingsLedger();
       views.forEach(v => {
         const el = document.getElementById('view-' + v);
         if (el) el.classList.add('hidden');
@@ -1208,7 +1258,7 @@
       // Close mobile sidebar if open
       const sb = document.getElementById('sidebar');
       const ov = document.getElementById('mobile-overlay');
-      if (sb && !sb.classList.contains('-translate-x-full') && window.innerWidth < 768) {
+      if (sb && !sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
         sb.classList.add('-translate-x-full');
         ov.classList.add('hidden');
       }
@@ -1408,6 +1458,32 @@
       }
     };
 
+    // All Bookings Ledger: every reservation from the sample data, plus Channel B bookings made in this browser tab
+    const EXTRA_BOOKINGS = [];
+    function renderBookingsLedger() {
+      const tbody = document.getElementById('bookings-ledger-tbody');
+      if (!tbody) return;
+      const filter = (document.getElementById('bookings-property-filter') || {}).value || 'all';
+      const seen = new Set(), rows = [];
+      const keys = filter === 'all' ? ['coxsbazar', 'sylhet', 'krishibari', 'dhaka', 'all'] : [filter];
+      EXTRA_BOOKINGS.forEach(r => { if (filter === 'all' || r.prop === filter) { seen.add(r.ref); rows.push(r); } });
+      keys.forEach(k => (ADMIN_PROPERTY_DATA[k] ? ADMIN_PROPERTY_DATA[k].reservations : []).forEach(r => {
+        if (!seen.has(r.ref)) { seen.add(r.ref); rows.push(r); }
+      }));
+      tbody.innerHTML = rows.length ? rows.map(r => `
+          <tr class="hover:bg-forest-800/30">
+            <td class="px-4 py-3 font-bold text-gold-300 font-mono whitespace-nowrap">${r.ref}</td>
+            <td class="px-4 py-3 font-medium text-ivory-100">${r.guest}</td>
+            <td class="px-4 py-3">${r.suite}</td>
+            <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded-sm ${r.channelClass} text-[9px] font-semibold whitespace-nowrap">${r.channel}</span></td>
+            <td class="px-4 py-3 text-right font-medium text-ivory-100 whitespace-nowrap">${r.amount}</td>
+            <td class="px-4 py-3 text-right"><span class="px-2 py-0.5 rounded-sm ${r.statusClass} text-[10px] font-semibold whitespace-nowrap">${r.status}</span></td>
+          </tr>`).join('')
+        : '<tr><td colspan="6" class="px-4 py-8 text-center text-ivory-400">No bookings for this property yet.</td></tr>';
+      const c = document.getElementById('bookings-ledger-count');
+      if (c) c.textContent = rows.length + (rows.length === 1 ? ' booking' : ' bookings');
+    }
+
     function filterPropertyData(propKey) {
       const data = ADMIN_PROPERTY_DATA[propKey] || ADMIN_PROPERTY_DATA.all;
       const revEl = document.getElementById('kpi-revenue');
@@ -1473,6 +1549,10 @@
       const suite = document.getElementById('manual-suite-select').value;
       const ref = 'ILB-202611-' + Math.floor(1000 + Math.random() * 9000);
       const inv = 'INV-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const props = { "Cox's Bazar": 'coxsbazar', 'Sylhet': 'sylhet', 'Gazipur': 'krishibari', 'Dhaka': 'dhaka' };
+      const propKey = Object.keys(props).find(k => suite.includes(k));
+      EXTRA_BOOKINGS.unshift({ ref, guest: guest.replace(/[<>&"]/g, ''), suite, prop: propKey ? props[propKey] : 'all', channel: 'Channel B', channelClass: 'bg-gold-500/10 text-gold-400', amount: 'Pending invoice', status: 'Confirmed', statusClass: 'bg-green-500/10 text-green-400' });
+      renderBookingsLedger();
       alert(`Channel B VIP Reservation Created Successfully!\n\nReference: ${ref}\nGuest: ${guest}\nResidence: ${suite}\nAttribution: Managing Director / Executive Office\nInvoice: ${inv} generated and routed to Finance.`);
       closeManualModal();
     }

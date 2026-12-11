@@ -10,7 +10,7 @@
     "route": "admin",
     "title": "ICONIC LANDMARK LTD. — Luxury Hotels, Resorts & Real Estate Management Suite",
     "description": null,
-    "bodyClass": "font-sans text-xs antialiased flex h-screen overflow-hidden bg-forest-950",
+    "bodyClass": "font-sans text-xs antialiased flex h-dvh overflow-hidden bg-forest-950",
     "noindex": true
   },
   "property-coxsbazar": {
@@ -45,7 +45,7 @@
     "route": "report",
     "title": "Executive Portfolio & Revenue Report — ICONIC LANDMARK LTD. | Hotels, Resorts & Real Estate",
     "description": "Portfolio and revenue report for Iconic Landmark Ltd.",
-    "bodyClass": "p-6 md:p-12 max-w-6xl mx-auto min-h-screen",
+    "bodyClass": "p-4 sm:p-6 md:p-12 max-w-6xl mx-auto min-h-screen",
     "noindex": false
   },
   "404": {

@@ -39,3 +39,11 @@
 
 /* The page wrapper stands in for <body>, so it must fill the screen */
 .page-root { min-height: 100vh; }
+
+/* In-page links (#villas, #booking, ...) stop below the sticky/fixed header */
+html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Long words and numbers never push the page sideways on small phones */
+.page-root { overflow-wrap: break-word; }
+.page-root table, .page-root select, .page-root input { overflow-wrap: normal; }

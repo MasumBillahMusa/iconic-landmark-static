@@ -1,5 +1,15 @@
 <script src="/js/lucide.min.js"></script>
 <script src="/js/site-config.js"></script>
+<script>
+  function toggleSiteMenu(force) {
+    var m = document.getElementById('site-menu'); if (!m) return;
+    var open = typeof force === 'boolean' ? force : m.classList.contains('hidden');
+    m.classList.toggle('hidden', !open);
+    document.querySelectorAll('.site-menu-btn').forEach(function (b) { b.setAttribute('aria-expanded', open); });
+  }
+  function closeSiteMenu() { toggleSiteMenu(false); }
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1280) closeSiteMenu(); });
+</script>
 <style>
     body { background-color: #030E07; color: #FBF9F5; }
     ::-webkit-scrollbar { width: 8px; }
@@ -9,7 +19,7 @@
 
 
   <!-- TOP BANNER -->
-  <div class="bg-forest-950 border-b border-gold-500/20 py-2 px-4 text-center text-[11px] uppercase tracking-[0.25em] text-gold-400">
+  <div class="bg-forest-950 border-b border-gold-500/20 py-2 px-4 text-center text-[10px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.25em] text-gold-400">
     <span>Private Preview • Direct Reservations Enjoy Complimentary Champagne High-Tea Welcome</span>
   </div>
 
@@ -17,12 +27,12 @@
   <header class="sticky top-0 z-50 bg-forest-900/95 backdrop-blur-md border-b border-gold-500/20 py-4 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
       <!-- Logo -->
-      <a href="#" class="flex items-center py-1 group">
+      <a href="#" class="flex items-center py-1 group shrink-0">
         <img src="/images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
       </a>
 
       <!-- Desktop Links -->
-      <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-widest text-ivory-200">
+      <nav class="hidden xl:flex items-center space-x-6 2xl:space-x-8 text-xs uppercase tracking-widest text-ivory-200 whitespace-nowrap">
         <a href="#destinations" class="hover:text-gold-400 transition-colors">Destinations</a>
         <a href="#suites" class="hover:text-gold-400 transition-colors">Suites & Villas</a>
         <a href="#experiences" class="hover:text-gold-400 transition-colors">Experiences</a>
@@ -31,26 +41,49 @@
       </nav>
 
       <!-- Actions -->
-      <div class="flex items-center space-x-4">
-        <a href="admin.html" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-1.5 px-3 py-1.5 border border-gold-400/50 text-[11px] uppercase tracking-widest text-gold-300 hover:bg-gold-500 hover:text-forest-950 transition-all font-medium">
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="admin.html" target="_blank" rel="noopener noreferrer" class="hidden xl:flex items-center space-x-1.5 px-3 py-1.5 border border-gold-400/50 text-[11px] uppercase tracking-widest text-gold-300 hover:bg-gold-500 hover:text-forest-950 transition-all font-medium">
           <i data-lucide="shield" class="w-3.5 h-3.5"></i>
           <span>Admin PMS Panel</span>
         </a>
 
-        <button onclick="openPortalModal()" class="flex items-center space-x-1.5 text-xs uppercase tracking-widest text-gold-300 hover:text-gold-200 transition-colors font-medium">
+        <button onclick="openPortalModal()" class="hidden md:flex items-center space-x-1.5 text-xs uppercase tracking-widest text-gold-300 hover:text-gold-200 transition-colors font-medium">
           <i data-lucide="user" class="w-3.5 h-3.5"></i>
           <span>Guest Portal</span>
         </button>
 
-        <button onclick="openBookingModal()" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md">
+        <button onclick="openBookingModal()" class="px-3 sm:px-5 py-2.5 whitespace-nowrap bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-xs uppercase tracking-[0.2em] transition-all shadow-md">
           Reserve Stay
         </button>
+
+        <button type="button" onclick="toggleSiteMenu()" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false" class="site-menu-btn xl:hidden p-2 -mr-2 text-ivory-200 hover:text-gold-300 transition">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile / tablet menu -->
+    <div id="site-menu" class="hidden xl:hidden mt-4 border-t border-gold-500/20 max-h-[calc(100svh-6rem)] overflow-y-auto">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-2 text-xs uppercase tracking-widest text-ivory-200">
+        <div class="xl:hidden">
+          <a href="#destinations" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Destinations</a>
+          <a href="#suites" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Suites &amp; Villas</a>
+          <a href="#experiences" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Experiences</a>
+          <a href="#privileges" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Privileges</a>
+          <a href="#heritage" onclick="closeSiteMenu()" class="block py-3 border-b border-forest-800 hover:text-gold-400 transition">Heritage</a>
+        </div>
+        <button type="button" onclick="closeSiteMenu(); openPortalModal()" class="md:hidden w-full flex items-center gap-2 py-3 border-b border-forest-800 text-gold-300 hover:text-gold-200 uppercase tracking-widest transition">
+          <i data-lucide="user" class="w-4 h-4"></i><span>Guest Portal</span>
+        </button>
+        <a href="admin.html" target="_blank" rel="noopener noreferrer" onclick="closeSiteMenu()" class="flex items-center gap-2 py-3 text-gold-300 hover:text-gold-200 transition">
+          <i data-lucide="shield" class="w-4 h-4"></i><span>Admin PMS Panel</span>
+        </a>
+      </nav>
     </div>
   </header>
 
   <!-- CINEMATIC HERO -->
-  <section class="relative h-[88vh] min-h-[580px] flex items-center justify-center overflow-hidden">
+  <section class="relative min-h-[88svh] flex flex-col items-center justify-center overflow-hidden pt-12 pb-6 sm:pt-16 lg:pb-44">
     <div class="absolute inset-0 z-0">
       <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2100&q=90" alt="Iconic Landmark Estate" class="w-full h-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/45 to-forest-950/70"></div>
@@ -66,7 +99,7 @@
         Where Timeless Aristocracy Meets Untamed Nature
       </h1>
 
-      <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-ivory-200 font-light leading-relaxed">
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-ivory-200 font-light leading-relaxed">
         ICONIC LANDMARK LTD. presents an extraordinary portfolio of luxury hotels, beachfront resorts, eco-sanctuaries, and prime real estate developments across Bangladesh.
       </p>
 
@@ -81,7 +114,7 @@
     </div>
 
     <!-- FLOATING BOOKING BAR -->
-    <div id="booking" class="absolute bottom-4 left-4 right-4 z-20 max-w-5xl mx-auto">
+    <div id="booking" class="relative w-full px-4 mt-10 z-20 max-w-5xl mx-auto lg:absolute lg:w-auto lg:mt-0 lg:px-0 lg:bottom-4 lg:left-4 lg:right-4">
       <div class="bg-forest-900/90 backdrop-blur-md border border-gold-400/40 shadow-2xl p-4 sm:p-5 text-ivory-100">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
           <div class="space-y-1">
@@ -672,18 +705,18 @@
             <label class="text-[10px] uppercase tracking-wider text-ivory-300 block font-semibold">
               Deposit Transaction ID / Bank Slip Number:
             </label>
-            <div class="flex gap-2">
+            <div class="flex flex-col sm:flex-row gap-2">
               <input 
                 type="text" 
                 id="portal-bank-slip"
                 value="" 
                 placeholder="e.g. SCB-EFT-998812 or City-RTGS-4421" 
-                class="flex-1 bg-forest-900 border border-gold-500/30 p-2.5 text-xs text-ivory-100 focus:outline-hidden focus:border-gold-400 font-mono rounded-sm"
+                class="flex-1 min-w-0 bg-forest-900 border border-gold-500/30 p-2.5 text-xs text-ivory-100 focus:outline-hidden focus:border-gold-400 font-mono rounded-sm"
               >
               <button 
                 type="button"
                 onclick="submitBankSlip()" 
-                class="px-4 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 text-xs font-bold uppercase tracking-wider transition rounded-sm shrink-0 flex items-center space-x-1.5 cursor-pointer"
+                class="px-4 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 text-xs font-bold uppercase tracking-wider transition rounded-sm shrink-0 flex items-center justify-center space-x-1.5 cursor-pointer"
               >
                 <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                 <span>Submit Slip</span>

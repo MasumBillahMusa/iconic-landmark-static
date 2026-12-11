@@ -11,10 +11,10 @@
 
 
   <!-- TOP ACTIONS (NO PRINT) -->
-  <div class="no-print flex items-center justify-between pb-6 mb-8 border-b border-amber-500/20">
+  <div class="no-print flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-amber-500/20">
     <div class="flex items-center space-x-3">
       <img src="/images/logo-transparent.png" alt="Iconic Landmark Ltd." class="h-10 w-auto object-contain">
-      <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold border-l border-amber-500/30 pl-3">Executive Financial Audit</span>
+      <span class="hidden sm:inline text-xs uppercase tracking-widest text-amber-400 font-semibold border-l border-amber-500/30 pl-3">Executive Financial Audit</span>
     </div>
     <div class="flex items-center space-x-3">
       <button onclick="window.print()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-black font-semibold text-xs tracking-wider uppercase flex items-center space-x-2 rounded-sm transition">
@@ -29,13 +29,13 @@
 
   <!-- REPORT HEADER -->
   <header class="mb-10 space-y-2">
-    <div class="flex justify-between items-start">
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
       <div>
         <h1 class="font-serif text-3xl md:text-4xl font-bold text-amber-300">ICONIC LANDMARK LTD.</h1>
         <p class="text-sm text-stone-400">Consolidated Multi-Property Sales & Revenue Performance Report</p>
       </div>
-      <div class="text-right">
-        <span class="px-3 py-1 bg-green-500/10 text-green-400 border border-green-500/30 text-[11px] font-medium tracking-wider uppercase rounded-sm">
+      <div class="sm:text-right">
+        <span class="inline-block px-3 py-1 bg-green-500/10 text-green-400 border border-green-500/30 text-[11px] font-medium tracking-wider uppercase rounded-sm">
           Status: Verified & Reconciled
         </span>
         <p class="text-xs text-stone-400 mt-2">Fiscal Year: 2026 | Currency: BDT (৳)</p>
@@ -45,7 +45,7 @@
   </header>
 
   <!-- KEY FINANCIAL KPI SUMMARY -->
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+  <section class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
     <div class="bg-stone-900/80 p-5 rounded-lg border border-amber-500/20 space-y-1">
       <span class="text-[11px] uppercase tracking-wider text-stone-400">Gross Verified Revenue</span>
       <div class="font-serif text-2xl font-bold text-amber-300">BDT 4,850,000</div>
@@ -146,7 +146,7 @@
 
   <!-- PROPERTY PORTFOLIO PERFORMANCE (ALL 4 ESTATES) -->
   <section class="bg-stone-900/80 rounded-lg border border-amber-500/20 mb-10 overflow-hidden">
-    <div class="p-6 border-b border-stone-800 flex justify-between items-center">
+    <div class="p-4 sm:p-6 border-b border-stone-800 flex flex-wrap justify-between items-center gap-2">
       <div>
         <h3 class="font-serif text-lg font-semibold text-amber-200">Portfolio Performance by Estate (All 4 Properties)</h3>
         <p class="text-xs text-stone-400 mt-0.5">Asset revenue contribution, ADR, and occupancy across operating destinations</p>
@@ -154,7 +154,7 @@
       <span class="text-xs font-mono text-green-400">99 Total Operating Units</span>
     </div>
     <div class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full min-w-[640px] text-xs text-left">
         <thead class="bg-stone-950 text-stone-400 uppercase text-[10px] tracking-wider border-b border-stone-800">
           <tr>
             <th class="px-6 py-3">Property / Estate</th>
@@ -220,12 +220,12 @@
 
   <!-- MONTHLY PERFORMANCE TABLE -->
   <section class="bg-stone-900/80 rounded-lg border border-amber-500/20 mb-10 overflow-hidden">
-    <div class="p-6 border-b border-stone-800 flex justify-between items-center">
+    <div class="p-4 sm:p-6 border-b border-stone-800 flex flex-wrap justify-between items-center gap-2">
       <h3 class="font-serif text-lg font-semibold text-amber-200">2026 Monthly Breakdown</h3>
       <span class="text-xs text-stone-400">100% Dynamic Reconciled Records</span>
     </div>
     <div class="overflow-x-auto">
-      <table class="w-full text-xs text-left">
+      <table class="w-full min-w-[640px] text-xs text-left">
         <thead class="bg-stone-950 text-stone-400 uppercase text-[10px] tracking-wider border-b border-stone-800">
           <tr>
             <th class="px-6 py-3">Month</th>
@@ -277,15 +277,15 @@
   </section>
 
   <!-- AUDIT & AUTHORIZATION SIGN-OFF -->
-  <footer class="pt-8 border-t border-stone-800 grid grid-cols-2 gap-8 text-xs text-stone-400">
+  <footer class="pt-8 border-t border-stone-800 grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs text-stone-400">
     <div class="space-y-4">
       <p class="font-medium text-stone-300">Report Compiled By:</p>
-      <div class="h-10 border-b border-stone-700 w-64"></div>
+      <div class="h-10 border-b border-stone-700 w-full max-w-64"></div>
       <p class="text-[11px] text-stone-500">Finance & Accounts Controller<br>Iconic Landmark Ltd.</p>
     </div>
-    <div class="space-y-4 text-right">
+    <div class="space-y-4 sm:text-right">
       <p class="font-medium text-stone-300">Executive Approval:</p>
-      <div class="h-10 border-b border-stone-700 w-64 ml-auto"></div>
+      <div class="h-10 border-b border-stone-700 w-full max-w-64 sm:ml-auto"></div>
       <p class="text-[11px] text-stone-500">Managing Director / Board Audit Committee<br>Iconic Landmark Ltd.</p>
     </div>
   </footer>
