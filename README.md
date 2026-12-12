@@ -68,22 +68,6 @@ npm run zip        # makes iconic-landmark-cpanel.zip from out/
 
 The site must be at the root of the domain (for example `https://yourdomain.com/`), not in a sub-folder.
 
-### Automatic upload from GitHub
-
-`.github/workflows/deploy-cpanel.yml` builds the site and uploads `out/` to cPanel over FTP
-every time `main` changes. Set it up once in the GitHub repo → **Settings → Secrets and variables
-→ Actions → New repository secret**:
-
-| Secret | Example |
-| --- | --- |
-| `FTP_SERVER` | `ftp.yourdomain.com` |
-| `FTP_USERNAME` | `deploy@yourdomain.com` (cPanel → FTP Accounts) |
-| `FTP_PASSWORD` | that FTP account's password |
-| `FTP_SERVER_DIR` (optional) | `public_html/` (default). Use `./` if the FTP account opens inside `public_html` |
-| `FTP_PROTOCOL` (optional) | `ftps` (default) or `ftp` if your host has no FTPS |
-
-Until `FTP_SERVER` is set, the workflow only builds the site. Run it by hand from the **Actions** tab.
-
 ## Admin login
 
 `/admin` has a simple lock that stores only SHA-256 fingerprints of `username:password`.
